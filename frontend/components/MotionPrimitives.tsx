@@ -123,7 +123,7 @@ export function TaglineReveal({ lines }: { lines: string[] }) {
 
   return (
     <div ref={containerRef} className="max-w-[680px]">
-      <h2 className="heading-2 text-[#FFFFFF]">
+      <h2 className="heading-2 text-[var(--text-primary)]">
         {wordsPerLine.map((lineWords, lineIdx) => (
           <span key={lineIdx} className="block">
             {lineWords.map((word, wordIdx) => {
@@ -133,7 +133,7 @@ export function TaglineReveal({ lines }: { lines: string[] }) {
                 <span
                   key={`${lineIdx}-${wordIdx}`}
                   className={`inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active ? "opacity-100" : "opacity-35"
+                    active ? "opacity-100" : "opacity-60"
                   }`}
                 >
                   {word}

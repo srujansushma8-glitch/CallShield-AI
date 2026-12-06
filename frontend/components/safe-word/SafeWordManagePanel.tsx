@@ -85,15 +85,20 @@ export function SafeWordManagePanel({
       className="cs-card space-y-6 rounded-2xl p-6"
       aria-label="Manage Safe Phrase and Challenge Questions"
     >
-      <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-        <ArrowsClockwise size={22} weight="bold" className="text-[#3B82F6]" aria-hidden="true" />
+      <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+        <ArrowsClockwise
+          size={22}
+          weight="bold"
+          className="text-[var(--accent-blue)]"
+          aria-hidden="true"
+        />
         <span>{configured ? "Rotate Family Safe Phrase" : "Establish Family Safe Phrase"}</span>
       </h2>
 
       {phraseErr && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{phraseErr}</span>
@@ -102,7 +107,7 @@ export function SafeWordManagePanel({
       {phraseMsg && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-[#14B8A6] bg-[#1F1F1F] p-4 text-[#5EEAD4]"
+          className="flex items-start gap-3 rounded-xl border border-[var(--alert-success-border)] bg-[var(--alert-success-bg)] p-4 text-[var(--alert-success-text)]"
         >
           <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{phraseMsg}</span>
@@ -110,14 +115,14 @@ export function SafeWordManagePanel({
       )}
 
       {!isAdmin ? (
-        <p className="body-6 text-[#D4D4D8]">
+        <p className="body-6 text-[var(--text-secondary)]">
           Only a family administrator can set or rotate the safe phrase and challenge questions.
         </p>
       ) : (
         <div className="space-y-6">
           <form onSubmit={handleSetOrRotatePhrase} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="new-safe-phrase" className="body-4 block text-[#FFFFFF]">
+              <label htmlFor="new-safe-phrase" className="body-4 block text-[var(--text-primary)]">
                 {configured ? "New Safe Phrase (Replaces Current)" : "Private Safe Phrase"}
               </label>
               <input
@@ -130,7 +135,7 @@ export function SafeWordManagePanel({
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="phrase-hint" className="body-4 block text-[#FFFFFF]">
+              <label htmlFor="phrase-hint" className="body-4 block text-[var(--text-primary)]">
                 Optional Memory Hint
               </label>
               <input
@@ -144,7 +149,7 @@ export function SafeWordManagePanel({
             </div>
             <button
               type="submit"
-              className="button-md cs-btn-primary min-h-[48px] w-full rounded-xl px-3 py-2"
+              className="button-md cs-glass-btn-primary min-h-[48px] w-full rounded-xl px-3 py-2"
             >
               {configured ? "Rotate safe phrase" : "Save safe phrase"}
             </button>
@@ -152,11 +157,11 @@ export function SafeWordManagePanel({
 
           <form
             onSubmit={handleAddChallenge}
-            className="space-y-4 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+            className="space-y-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
           >
-            <h3 className="title-3 text-[#FFFFFF]">Add Challenge Question</h3>
+            <h3 className="title-3 text-[var(--text-primary)]">Add Challenge Question</h3>
             <div className="space-y-2">
-              <label htmlFor="cq-question" className="caption-1 block text-[#D4D4D8]">
+              <label htmlFor="cq-question" className="caption-1 block text-[var(--text-secondary)]">
                 Question
               </label>
               <input
@@ -169,7 +174,7 @@ export function SafeWordManagePanel({
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="cq-answer" className="caption-1 block text-[#D4D4D8]">
+              <label htmlFor="cq-answer" className="caption-1 block text-[var(--text-secondary)]">
                 Expected Answer (Stored Hashed)
               </label>
               <input

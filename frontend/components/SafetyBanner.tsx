@@ -21,12 +21,12 @@ export function SafetyBanner({
       <PhoneCall
         size={22}
         weight="bold"
-        className="mt-0.5 shrink-0 text-[#2DD4BF]"
+        className="mt-0.5 shrink-0 text-[var(--accent-teal)]"
         aria-hidden="true"
       />
       <div className="space-y-1">
-        <p className="title-4 text-[#5EEAD4]">{title}</p>
-        <p className="body-6 text-[#D4D4D8]">{message}</p>
+        <p className="title-4 text-[var(--accent-teal)]">{title}</p>
+        <p className="body-6 text-[var(--text-secondary)]">{message}</p>
       </div>
     </div>
   );

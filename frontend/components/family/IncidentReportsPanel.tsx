@@ -52,15 +52,20 @@ export function IncidentReportsPanel({
 
   return (
     <section className="cs-card space-y-4 rounded-2xl p-6" aria-label="Incident Reports">
-      <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-        <ShieldWarning size={20} weight="fill" className="text-[#FDA4AF]" aria-hidden="true" />
+      <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+        <ShieldWarning
+          size={20}
+          weight="fill"
+          className="text-[var(--accent-rose)]"
+          aria-hidden="true"
+        />
         <span>Family Incident Reports</span>
       </h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="space-y-2">
-            <label htmlFor="inc-title" className="caption-1 block text-[#D4D4D8]">
+            <label htmlFor="inc-title" className="caption-1 block text-[var(--text-secondary)]">
               Incident title
             </label>
             <input
@@ -70,11 +75,11 @@ export function IncidentReportsPanel({
               onChange={(e) => setIncTitle(e.target.value)}
               placeholder="Incident title (Example: Spoofed bank call)"
               required
-              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-4 py-2 placeholder-[#A1A1AA]"
+              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-4 py-2"
             />
           </div>
           <div className="space-y-2">
-            <label htmlFor="inc-desc" className="caption-1 block text-[#D4D4D8]">
+            <label htmlFor="inc-desc" className="caption-1 block text-[var(--text-secondary)]">
               Incident description
             </label>
             <textarea
@@ -84,12 +89,12 @@ export function IncidentReportsPanel({
               onChange={(e) => setIncDesc(e.target.value)}
               placeholder="Describe what happened and how it was verified..."
               required
-              className="cs-input body-5 w-full rounded-xl p-3 placeholder-[#A1A1AA]"
+              className="cs-input body-5 w-full rounded-xl p-3"
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="inc-channel" className="caption-1 block text-[#D4D4D8]">
+              <label htmlFor="inc-channel" className="caption-1 block text-[var(--text-secondary)]">
                 Incident channel
               </label>
               <select
@@ -106,7 +111,10 @@ export function IncidentReportsPanel({
               </select>
             </div>
             <div className="space-y-2">
-              <label htmlFor="inc-severity" className="caption-1 block text-[#D4D4D8]">
+              <label
+                htmlFor="inc-severity"
+                className="caption-1 block text-[var(--text-secondary)]"
+              >
                 Incident severity
               </label>
               <select
@@ -124,7 +132,7 @@ export function IncidentReportsPanel({
           </div>
           <button
             type="submit"
-            className="button-sm cs-btn-secondary min-h-[44px] w-full rounded-xl px-3 py-2 text-[#FDA4AF] hover:border-[#E11D48]"
+            className="button-sm cs-btn-secondary min-h-[44px] w-full rounded-xl px-3 py-2 text-[var(--accent-rose)] hover:border-[var(--border-crit)]"
           >
             Log Incident Report
           </button>
@@ -132,18 +140,21 @@ export function IncidentReportsPanel({
 
         <div className="space-y-3">
           {incidents.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#313131] bg-[#1F1F1F] p-6 text-center">
-              <p className="body-6 text-[#D4D4D8]">No incident reports logged yet.</p>
+            <div className="rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 text-center">
+              <p className="body-6 text-[var(--text-secondary)]">No incident reports logged yet.</p>
             </div>
           ) : (
             <>
               {incidents.map((inc) => (
-                <div key={inc.id} className="rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
+                <div
+                  key={inc.id}
+                  className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <strong className="body-4 text-[#FFFFFF]">{inc.title}</strong>
+                    <strong className="body-4 text-[var(--text-primary)]">{inc.title}</strong>
                     <RiskBadge category={inc.severity} />
                   </div>
-                  <p className="caption-2 mt-1 text-[#D4D4D8]">{inc.description}</p>
+                  <p className="caption-2 mt-1 text-[var(--text-secondary)]">{inc.description}</p>
                 </div>
               ))}
               {incidentTotal > pageSize && (
@@ -156,7 +167,7 @@ export function IncidentReportsPanel({
                   >
                     Previous
                   </button>
-                  <span className="font-mono-data caption-5 text-[#A1A1AA]">
+                  <span className="font-mono-data caption-5 text-[var(--text-muted)]">
                     Page {incidentPage} of {totalPages}
                   </span>
                   <button

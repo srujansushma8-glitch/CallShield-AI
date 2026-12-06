@@ -21,6 +21,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useLocale } from "@/components/LocaleProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import type { TranslationKey } from "@/lib/i18n";
 
 const NAV_ITEMS: { href: string; labelKey: TranslationKey; icon: typeof ChartBar }[] = [
@@ -74,7 +75,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div
-        className="min-h-screen bg-[#000000] p-4 sm:p-6 lg:p-8"
+        role="status"
+        className="min-h-screen p-4 sm:p-6 lg:p-8"
         aria-busy="true"
         aria-label={t("loadingWorkspace")}
       >
@@ -99,8 +101,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#000000] text-[#FFFFFF]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:p-8">
+    <div className="relative min-h-screen text-[var(--text-primary)]">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:p-8">
         {/* Desktop Sidebar Card (full border, zero single-sided borders) */}
         <aside
           aria-label={t("primaryNavLabel")}
@@ -109,14 +111,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-6">
             <Link
               href="/"
-              className="flex items-center gap-3 rounded-lg bg-[#1F1F1F] p-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727]"
+              className="flex items-center gap-3 rounded-lg bg-[var(--surface-elevated)] p-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--surface-interactive)]"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#272727] text-[#3B82F6]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-interactive)] text-[var(--accent-primary-hover)]">
                 <ShieldCheck size={24} weight="fill" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="title-3 truncate text-[#FFFFFF]">{t("brandName")}</p>
-                <p className="caption-5 truncate text-[#A1A1AA]">{t("appTagline")}</p>
+                <p className="title-3 truncate text-[var(--text-primary)]">{t("brandName")}</p>
+                <p className="caption-5 truncate text-[var(--text-muted)]">{t("appTagline")}</p>
               </div>
             </Link>
 
@@ -131,14 +133,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     aria-current={active ? "page" : undefined}
                     className={`title-3 flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                       active
-                        ? "border border-[#3B82F6] bg-[#272727] text-[#FFFFFF]"
-                        : "border border-transparent text-[#D4D4D8] hover:bg-[#272727] hover:text-[#FFFFFF]"
+                        ? "border border-[var(--accent-primary-hover)] bg-[var(--surface-interactive)] text-[var(--text-primary)]"
+                        : "border border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-interactive)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <Icon
                       size={20}
                       weight={active ? "fill" : "regular"}
-                      className={active ? "text-[#3B82F6]" : "text-[#A1A1AA]"}
+                      className={
+                        active ? "text-[var(--accent-primary-hover)]" : "text-[var(--text-muted)]"
+                      }
                       aria-hidden="true"
                     />
                     <span>{t(item.labelKey)}</span>
@@ -149,14 +153,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="mt-8 space-y-3">
-            <div className="rounded-lg border border-[#313131] bg-[#1F1F1F] p-3">
-              <p className="body-4 truncate text-[#FFFFFF]">{user.full_name}</p>
-              <p className="caption-5 truncate text-[#A1A1AA]">{user.email}</p>
+            <div className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-3">
+              <p className="body-4 truncate text-[var(--text-primary)]">{user.full_name}</p>
+              <p className="caption-5 truncate text-[var(--text-muted)]">{user.email}</p>
             </div>
             <LanguageSwitcher idPrefix="desktop" />
             <Link
               href="/"
-              className="button-sm cs-btn-secondary flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2"
+              className="button-sm cs-glass-btn-secondary flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2"
             >
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
               <span>{t("publicHome")}</span>
@@ -164,7 +168,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="button-sm cs-btn-secondary flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2 hover:border-[#E11D48] hover:text-[#FDA4AF]"
+              className="button-sm cs-btn-secondary flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2 hover:border-[var(--border-rose)] hover:text-[var(--accent-rose)]"
             >
               <SignOut size={16} weight="bold" aria-hidden="true" />
               <span>{t("signOut")}</span>
@@ -179,7 +183,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label={t("workspaceNavLabel")}
           aria-hidden={!mobileOpen}
           hidden={!mobileOpen}
-          className={`fixed inset-0 z-50 flex flex-col justify-between bg-[#000000]/95 p-6 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          className={`fixed inset-0 z-50 flex flex-col justify-between bg-[var(--surface-drawer)] p-6 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
             mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
@@ -189,10 +193,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <ShieldCheck
                   size={24}
                   weight="fill"
-                  className="text-[#3B82F6]"
+                  className="text-[var(--accent-primary-hover)]"
                   aria-hidden="true"
                 />
-                <span className="title-2 text-[#FFFFFF]">{t("brandName")}</span>
+                <span className="title-2 text-[var(--text-primary)]">{t("brandName")}</span>
               </div>
               <button
                 ref={closeDrawerBtnRef}
@@ -203,7 +207,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   openDrawerBtnRef.current?.focus();
                 }}
                 aria-label={t("closeNav")}
-                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#313131] bg-[#181818] text-[#FFFFFF]"
+                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--text-primary)]"
               >
                 <X size={20} weight="bold" aria-hidden="true" />
               </button>
@@ -224,8 +228,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     style={{ transitionDelay: mobileOpen ? `${delayMs}ms` : "0ms" }}
                     className={`title-2 flex min-h-[48px] items-center gap-3 rounded-xl border px-4 py-3 transition-[transform,opacity,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
-                        ? "border-[#3B82F6] bg-[#272727] text-[#FFFFFF]"
-                        : "border-[#313131] bg-[#181818] text-[#D4D4D8]"
+                        ? "border-[var(--accent-primary-hover)] bg-[var(--surface-interactive)] text-[var(--text-primary)]"
+                        : "border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--text-secondary)]"
                     } ${mobileOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
                   >
                     <Icon size={20} weight={active ? "fill" : "regular"} aria-hidden="true" />
@@ -245,7 +249,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href="/"
               tabIndex={mobileOpen ? 0 : -1}
               onClick={() => setMobileOpen(false)}
-              className="button-md cs-btn-secondary flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2"
+              className="button-md cs-glass-btn-secondary flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2"
             >
               <ArrowLeft size={18} weight="bold" aria-hidden="true" />
               <span>{t("publicHome")}</span>
@@ -272,25 +276,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileOpen(true)}
                 aria-expanded={mobileOpen}
                 aria-label={t("openNav")}
-                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#313131] bg-[#272727] text-[#FFFFFF] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#313131] lg:hidden"
+                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-interactive)] text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--surface-elevated)] lg:hidden"
               >
                 <List size={20} weight="bold" aria-hidden="true" />
               </button>
               <div>
-                <p className="title-4 text-[#FFFFFF]">{t("familyWorkspaceTitle")}</p>
-                <p className="caption-5 text-[#A1A1AA]">
+                <p className="title-4 text-[var(--text-primary)]">{t("familyWorkspaceTitle")}</p>
+                <p className="caption-5 text-[var(--text-muted)]">
                   {t("signedInAs", { name: user.full_name })}
                 </p>
               </div>
             </div>
 
-            <Link
-              href="/dashboard/analyzer"
-              className="button-sm cs-btn-primary inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3 py-2"
-            >
-              <ShieldWarning size={18} weight="bold" aria-hidden="true" />
-              <span>{t("analyzeMessage")}</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <ThemeToggle />
+              <Link
+                href="/dashboard/analyzer"
+                className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2"
+              >
+                <ShieldWarning size={18} weight="bold" aria-hidden="true" />
+                <span>{t("analyzeMessage")}</span>
+              </Link>
+            </div>
           </header>
 
           <main id="main-content" className="min-w-0 space-y-6">

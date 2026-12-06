@@ -46,11 +46,11 @@ export function AnalyzerForm({
       aria-label={t("submitCommunicationAria")}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="title-2 text-[#FFFFFF]">{t("submitSuspicious")}</h2>
+        <h2 className="title-2 text-[var(--text-primary)]">{t("submitSuspicious")}</h2>
         <button
           type="button"
           onClick={onLoadSample}
-          className="button-sm cs-btn-secondary min-h-[40px] rounded-lg px-3 py-2 text-[#60A5FA]"
+          className="button-sm cs-glass-btn-secondary min-h-[40px] rounded-lg px-3 py-2 text-[var(--accent-link)]"
         >
           {t("loadSample")}
         </button>
@@ -59,7 +59,7 @@ export function AnalyzerForm({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{error}</span>
@@ -69,7 +69,7 @@ export function AnalyzerForm({
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="comm-type" className="body-4 block text-[#FFFFFF]">
+            <label htmlFor="comm-type" className="body-4 block text-[var(--text-primary)]">
               {t("communicationType")}
             </label>
             <select
@@ -86,7 +86,7 @@ export function AnalyzerForm({
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="scan-family" className="body-4 block text-[#FFFFFF]">
+            <label htmlFor="scan-family" className="body-4 block text-[var(--text-primary)]">
               {t("familyGroupOptional")}
             </label>
             <select
@@ -107,10 +107,10 @@ export function AnalyzerForm({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="scan-text" className="body-4 block text-[#FFFFFF]">
+            <label htmlFor="scan-text" className="body-4 block text-[var(--text-primary)]">
               {t("messageDetails")}
             </label>
-            <span className="font-mono-data caption-5 text-[#A1A1AA]">
+            <span className="font-mono-data caption-5 text-[var(--text-muted)]">
               {inputText.length.toLocaleString()} / 15,000
             </span>
           </div>
@@ -122,24 +122,24 @@ export function AnalyzerForm({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder={t("messagePlaceholder")}
-            className="cs-input body-3 w-full rounded-xl p-4 placeholder-[#A1A1AA]"
+            className="cs-input body-3 w-full rounded-xl p-4"
           />
         </div>
 
-        <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-[#313131] bg-[#1F1F1F] px-4 py-2">
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-4 py-2">
           <input
             type="checkbox"
             checked={includeAi}
             onChange={(e) => setIncludeAi(e.target.checked)}
-            className="h-4 w-4 rounded border-[#313131] bg-[#000000] text-[#3B82F6]"
+            className="h-4 w-4 rounded border-[var(--surface-border-strong)] bg-[var(--surface-canvas)] text-[var(--accent-primary)]"
           />
-          <span className="body-6 text-[#D4D4D8]">{t("includeAi")}</span>
+          <span className="body-6 text-[var(--text-secondary)]">{t("includeAi")}</span>
         </label>
 
         <button
           type="submit"
           disabled={submitting}
-          className="button-md cs-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2 disabled:opacity-60"
+          className="button-md cs-glass-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2 disabled:opacity-60"
         >
           <ShieldWarning size={20} weight="bold" aria-hidden="true" />
           <span>{submitting ? t("analyzingSignals") : t("analyzeRiskSignals")}</span>

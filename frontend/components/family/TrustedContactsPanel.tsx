@@ -40,32 +40,46 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
 
   return (
     <section className="cs-card space-y-4 rounded-2xl p-6" aria-label="Trusted Callback Contacts">
-      <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-        <PhoneCall size={20} weight="bold" className="text-[#14B8A6]" aria-hidden="true" />
+      <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+        <PhoneCall
+          size={20}
+          weight="bold"
+          className="text-[var(--accent-teal)]"
+          aria-hidden="true"
+        />
         <span>Trusted Callback Contacts</span>
       </h2>
 
       {detail.trusted_contacts.length === 0 ? (
-        <p className="body-6 text-[#A1A1AA]">No trusted callback contacts added yet.</p>
+        <p className="body-6 text-[var(--text-muted)]">No trusted callback contacts added yet.</p>
       ) : (
         <ul className="space-y-3">
           {detail.trusted_contacts.map((c) => (
-            <li key={c.id} className="rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
+            <li
+              key={c.id}
+              className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
+            >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <strong className="body-1 text-[#FFFFFF]">{c.name}</strong>
-                    <span className="caption-3 text-[#5EEAD4]">{c.relationship_label}</span>
+                    <strong className="body-1 text-[var(--text-primary)]">{c.name}</strong>
+                    <span className="caption-3 text-[var(--accent-teal)]">
+                      {c.relationship_label}
+                    </span>
                   </div>
-                  <p className="font-mono-data caption-2 mt-1 text-[#D4D4D8]">{c.phone_number}</p>
-                  <p className="caption-5 text-[#A1A1AA]">Channel: {c.verification_channel}</p>
+                  <p className="font-mono-data caption-2 mt-1 text-[var(--text-secondary)]">
+                    {c.phone_number}
+                  </p>
+                  <p className="caption-5 text-[var(--text-muted)]">
+                    Channel: {c.verification_channel}
+                  </p>
                 </div>
                 {detail.family.current_user_role === "admin" && (
                   <button
                     type="button"
                     onClick={() => onDelete(c.id, c.name)}
                     aria-label={`Remove trusted contact ${c.name}`}
-                    className="button-xsm cs-btn-secondary inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-[#FDA4AF] hover:border-[#E11D48]"
+                    className="button-xsm cs-btn-secondary inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-[var(--accent-rose)] hover:border-[var(--border-crit)]"
                   >
                     <Trash size={14} weight="bold" aria-hidden="true" />
                     <span>Remove</span>
@@ -79,12 +93,12 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-3 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+        className="space-y-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
       >
-        <h3 className="title-3 text-[#FFFFFF]">Add trusted callback contact</h3>
+        <h3 className="title-3 text-[var(--text-primary)]">Add trusted callback contact</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="contact-name" className="caption-1 block text-[#D4D4D8]">
+            <label htmlFor="contact-name" className="caption-1 block text-[var(--text-secondary)]">
               Contact name
             </label>
             <input
@@ -94,11 +108,11 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
               onChange={(e) => setContactName(e.target.value)}
               placeholder="Contact name"
               required
-              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2 placeholder-[#A1A1AA]"
+              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2"
             />
           </div>
           <div className="space-y-2">
-            <label htmlFor="contact-rel" className="caption-1 block text-[#D4D4D8]">
+            <label htmlFor="contact-rel" className="caption-1 block text-[var(--text-secondary)]">
               Relationship label
             </label>
             <input
@@ -108,13 +122,13 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
               onChange={(e) => setContactRel(e.target.value)}
               placeholder="Relationship (Mother)"
               required
-              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2 placeholder-[#A1A1AA]"
+              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2"
             />
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="contact-phone" className="caption-1 block text-[#D4D4D8]">
+            <label htmlFor="contact-phone" className="caption-1 block text-[var(--text-secondary)]">
               Verified phone number
             </label>
             <input
@@ -124,11 +138,14 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
               onChange={(e) => setContactPhone(e.target.value)}
               placeholder="Saved phone number"
               required
-              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2 placeholder-[#A1A1AA]"
+              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2"
             />
           </div>
           <div className="space-y-2">
-            <label htmlFor="contact-channel" className="caption-1 block text-[#D4D4D8]">
+            <label
+              htmlFor="contact-channel"
+              className="caption-1 block text-[var(--text-secondary)]"
+            >
               Verification channel
             </label>
             <input
@@ -138,13 +155,13 @@ export function TrustedContactsPanel({ detail, onAdd, onDelete }: TrustedContact
               onChange={(e) => setContactChannel(e.target.value)}
               placeholder="Verification channel"
               required
-              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2 placeholder-[#A1A1AA]"
+              className="cs-input body-5 min-h-[44px] w-full rounded-xl px-3 py-2"
             />
           </div>
         </div>
         <button
           type="submit"
-          className="button-sm cs-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
+          className="button-sm cs-glass-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
         >
           Add Trusted Contact
         </button>

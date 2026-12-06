@@ -23,8 +23,13 @@ export function FamilyMembersPanel({ detail, onInvite }: FamilyMembersPanelProps
 
   return (
     <section className="cs-card space-y-4 rounded-2xl p-6" aria-label="Family Members">
-      <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-        <UserPlus size={20} weight="bold" className="text-[#3B82F6]" aria-hidden="true" />
+      <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+        <UserPlus
+          size={20}
+          weight="bold"
+          className="text-[var(--accent-blue)]"
+          aria-hidden="true"
+        />
         <span>Family Members</span>
       </h2>
 
@@ -32,17 +37,19 @@ export function FamilyMembersPanel({ detail, onInvite }: FamilyMembersPanelProps
         {detail.members.map((m) => (
           <li
             key={m.id}
-            className="flex items-center justify-between rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+            className="flex items-center justify-between rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
           >
             <div>
-              <p className="body-4 text-[#FFFFFF]">{m.display_name || m.invited_email}</p>
-              <p className="caption-5 text-[#A1A1AA]">{m.invited_email}</p>
+              <p className="body-4 text-[var(--text-primary)]">
+                {m.display_name || m.invited_email}
+              </p>
+              <p className="caption-5 text-[var(--text-muted)]">{m.invited_email}</p>
             </div>
             <div className="text-right">
-              <span className="caption-3 rounded-lg border border-[#313131] bg-[#272727] px-2 py-1 capitalize text-[#60A5FA]">
+              <span className="caption-3 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-hover)] px-2 py-1 capitalize text-[var(--accent-blue)]">
                 {m.role}
               </span>
-              <p className="caption-5 mt-1 capitalize text-[#A1A1AA]">{m.status}</p>
+              <p className="caption-5 mt-1 capitalize text-[var(--text-muted)]">{m.status}</p>
             </div>
           </li>
         ))}
@@ -51,9 +58,9 @@ export function FamilyMembersPanel({ detail, onInvite }: FamilyMembersPanelProps
       {detail.family.current_user_role === "admin" && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-3 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+          className="space-y-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
         >
-          <h3 className="title-3 text-[#FFFFFF]">Invite Family Member</h3>
+          <h3 className="title-3 text-[var(--text-primary)]">Invite Family Member</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             <input
               type="email"
@@ -76,7 +83,7 @@ export function FamilyMembersPanel({ detail, onInvite }: FamilyMembersPanelProps
           </div>
           <button
             type="submit"
-            className="button-sm cs-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
+            className="button-sm cs-glass-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
           >
             Send Invitation
           </button>

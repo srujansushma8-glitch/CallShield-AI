@@ -46,12 +46,12 @@ export default function IntelligenceDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="heading-4 text-[#FFFFFF]">{t("dashboardTitle")}</h1>
-          <p className="body-6 mt-1 text-[#D4D4D8]">{t("dashboardSubtitle")}</p>
+          <h1 className="heading-4 text-[var(--text-primary)]">{t("dashboardTitle")}</h1>
+          <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("dashboardSubtitle")}</p>
         </div>
         <Link
           href="/dashboard/analyzer"
-          className="button-sm cs-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2"
+          className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2"
         >
           <ShieldWarning size={18} weight="bold" aria-hidden="true" />
           <span>{t("newScamAnalysis")}</span>
@@ -63,7 +63,7 @@ export default function IntelligenceDashboardPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{error}</span>
@@ -71,7 +71,7 @@ export default function IntelligenceDashboardPage() {
       )}
 
       {loading ? (
-        <div className="space-y-6" aria-busy="true" aria-label={t("loadingMetrics")}>
+        <div role="status" className="space-y-6" aria-busy="true" aria-label={t("loadingMetrics")}>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="cs-skeleton h-28 rounded-2xl" />
@@ -88,69 +88,83 @@ export default function IntelligenceDashboardPage() {
           {/* KPI Grid */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <div className="cs-card rounded-2xl p-6">
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
                 <span className="caption-3 uppercase tracking-wider">{t("kpiScamAnalyses")}</span>
                 <ShieldWarning
                   size={18}
                   weight="bold"
-                  className="text-[#3B82F6]"
+                  className="text-[var(--accent-link)]"
                   aria-hidden="true"
                 />
               </div>
-              <p className="font-mono-data heading-4 mt-2 text-[#FFFFFF]">{data.total_scans}</p>
+              <p className="font-mono-data heading-4 mt-2 text-[var(--text-primary)]">
+                {data.total_scans}
+              </p>
             </div>
 
             <div className="cs-card rounded-2xl p-6">
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
                 <span className="caption-3 uppercase tracking-wider">{t("kpiHighRiskAlerts")}</span>
-                <Warning size={18} weight="bold" className="text-[#FCD34D]" aria-hidden="true" />
+                <Warning
+                  size={18}
+                  weight="bold"
+                  className="text-[var(--accent-amber)]"
+                  aria-hidden="true"
+                />
               </div>
-              <p className="font-mono-data heading-4 mt-2 text-[#FFFFFF]">{data.high_risk_scans}</p>
+              <p className="font-mono-data heading-4 mt-2 text-[var(--text-primary)]">
+                {data.high_risk_scans}
+              </p>
             </div>
 
             <div className="cs-card rounded-2xl p-6">
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
                 <span className="caption-3 uppercase tracking-wider">
                   {t("kpiReportedIncidents")}
                 </span>
                 <ActivityIcon
                   size={18}
                   weight="bold"
-                  className="text-[#FDA4AF]"
+                  className="text-[var(--accent-rose)]"
                   aria-hidden="true"
                 />
               </div>
-              <p className="font-mono-data heading-4 mt-2 text-[#FFFFFF]">
+              <p className="font-mono-data heading-4 mt-2 text-[var(--text-primary)]">
                 {data.reported_incidents}
               </p>
             </div>
 
             <div className="cs-card rounded-2xl p-6">
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
                 <span className="caption-3 uppercase tracking-wider">{t("kpiVerifications")}</span>
-                <Key size={18} weight="bold" className="text-[#14B8A6]" aria-hidden="true" />
+                <Key
+                  size={18}
+                  weight="bold"
+                  className="text-[var(--accent-teal)]"
+                  aria-hidden="true"
+                />
               </div>
-              <p className="font-mono-data heading-4 mt-2 text-[#FFFFFF]">
+              <p className="font-mono-data heading-4 mt-2 text-[var(--text-primary)]">
                 {data.verification_attempts}
               </p>
-              <p className="caption-5 mt-1 text-[#A1A1AA]">
+              <p className="caption-5 mt-1 text-[var(--text-muted)]">
                 {t("phraseMatches", { count: data.successful_verifications })}
               </p>
             </div>
 
             <div className="cs-card rounded-2xl p-6">
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
                 <span className="caption-3 uppercase tracking-wider">
                   {t("kpiDrillCompletion")}
                 </span>
                 <GraduationCap
                   size={18}
                   weight="bold"
-                  className="text-[#3B82F6]"
+                  className="text-[var(--accent-link)]"
                   aria-hidden="true"
                 />
               </div>
-              <p className="font-mono-data heading-4 mt-2 text-[#FFFFFF]">
+              <p className="font-mono-data heading-4 mt-2 text-[var(--text-primary)]">
                 {data.family_training_completion_percent}%
               </p>
             </div>
@@ -162,16 +176,20 @@ export default function IntelligenceDashboardPage() {
               className="cs-card min-w-0 overflow-hidden rounded-2xl p-6"
               aria-label={t("riskDistributionAria")}
             >
-              <h2 className="title-2 mb-4 text-[#FFFFFF]">{t("riskCategoryDistribution")}</h2>
+              <h2 className="title-2 mb-4 text-[var(--text-primary)]">
+                {t("riskCategoryDistribution")}
+              </h2>
               {data.total_scans === 0 ? (
-                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#313131] bg-[#1F1F1F] p-6 text-center">
-                  <p className="title-3 text-[#FFFFFF]">{t("riskCategoryEmptyTitle")}</p>
-                  <p className="body-6 mt-2 max-w-xs text-[#D4D4D8]">
+                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 text-center">
+                  <p className="title-3 text-[var(--text-primary)]">
+                    {t("riskCategoryEmptyTitle")}
+                  </p>
+                  <p className="body-6 mt-2 max-w-xs text-[var(--text-secondary)]">
                     {t("riskCategoryEmptyBody")}
                   </p>
                   <Link
                     href="/dashboard/analyzer"
-                    className="button-sm cs-btn-primary mt-4 inline-flex min-h-[40px] items-center rounded-lg px-3 py-2"
+                    className="button-sm cs-glass-btn-primary mt-4 inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
                   >
                     {t("runFirstScan")}
                   </Link>
@@ -181,14 +199,19 @@ export default function IntelligenceDashboardPage() {
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={data.risk_distribution}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#313131" />
-                        <XAxis dataKey="label" stroke="#A1A1AA" fontSize={11} />
-                        <YAxis allowDecimals={false} stroke="#A1A1AA" fontSize={12} width={32} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-border)" />
+                        <XAxis dataKey="label" stroke="var(--text-muted)" fontSize={11} />
+                        <YAxis
+                          allowDecimals={false}
+                          stroke="var(--text-muted)"
+                          fontSize={12}
+                          width={32}
+                        />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#181818",
-                            borderColor: "#313131",
-                            color: "#FFFFFF",
+                            backgroundColor: "var(--surface-card)",
+                            borderColor: "var(--surface-border)",
+                            color: "var(--text-primary)",
                           }}
                         />
                         <Bar dataKey="count" fill="#3B82F6" radius={[6, 6, 0, 0]} />
@@ -210,11 +233,15 @@ export default function IntelligenceDashboardPage() {
               className="cs-card min-w-0 overflow-hidden rounded-2xl p-6"
               aria-label={t("signalFrequencyAria")}
             >
-              <h2 className="title-2 mb-4 text-[#FFFFFF]">{t("scamSignalFrequency")}</h2>
+              <h2 className="title-2 mb-4 text-[var(--text-primary)]">
+                {t("scamSignalFrequency")}
+              </h2>
               {data.signal_frequency.length === 0 ? (
-                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#313131] bg-[#1F1F1F] p-6 text-center">
-                  <p className="title-3 text-[#FFFFFF]">{t("signalEmptyTitle")}</p>
-                  <p className="body-6 mt-2 max-w-xs text-[#D4D4D8]">{t("signalEmptyBody")}</p>
+                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 text-center">
+                  <p className="title-3 text-[var(--text-primary)]">{t("signalEmptyTitle")}</p>
+                  <p className="body-6 mt-2 max-w-xs text-[var(--text-secondary)]">
+                    {t("signalEmptyBody")}
+                  </p>
                 </div>
               ) : (
                 <>
@@ -225,20 +252,25 @@ export default function IntelligenceDashboardPage() {
                         layout="vertical"
                         margin={{ left: 8, right: 12 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#313131" />
-                        <XAxis type="number" allowDecimals={false} stroke="#A1A1AA" fontSize={12} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-border)" />
+                        <XAxis
+                          type="number"
+                          allowDecimals={false}
+                          stroke="var(--text-muted)"
+                          fontSize={12}
+                        />
                         <YAxis
                           type="category"
                           dataKey="name"
                           width={120}
-                          stroke="#D4D4D8"
+                          stroke="var(--text-secondary)"
                           fontSize={11}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#181818",
-                            borderColor: "#313131",
-                            color: "#FFFFFF",
+                            backgroundColor: "var(--surface-card)",
+                            borderColor: "var(--surface-border)",
+                            color: "var(--text-primary)",
                           }}
                         />
                         <Bar dataKey="count" fill="#14B8A6" radius={[0, 6, 6, 0]} />
@@ -260,30 +292,33 @@ export default function IntelligenceDashboardPage() {
           {/* Recent Activity */}
           <section className="cs-card rounded-2xl p-6" aria-label={t("recentActivityAria")}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-              <h2 className="title-2 text-[#FFFFFF]">{t("recentActivity")}</h2>
-              <Link href="/dashboard/family" className="button-sm text-[#3B82F6] hover:underline">
+              <h2 className="title-2 text-[var(--text-primary)]">{t("recentActivity")}</h2>
+              <Link
+                href="/dashboard/family"
+                className="button-sm text-[var(--accent-link)] hover:underline"
+              >
                 {t("viewIncidents")}
               </Link>
             </div>
             {data.recent_activity.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#313131] bg-[#1F1F1F] p-6 text-center">
-                <p className="body-6 text-[#D4D4D8]">{t("recentEmpty")}</p>
+              <div className="rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 text-center">
+                <p className="body-6 text-[var(--text-secondary)]">{t("recentEmpty")}</p>
               </div>
             ) : (
               <ul className="space-y-3">
                 {data.recent_activity.map((item) => (
                   <li
                     key={`${item.activity_type}-${item.id}`}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
-                      <p className="body-4 text-[#FFFFFF]">{item.title}</p>
-                      <p className="caption-5 text-[#A1A1AA]">{item.detail}</p>
+                      <p className="body-4 text-[var(--text-primary)]">{item.title}</p>
+                      <p className="caption-5 text-[var(--text-muted)]">{item.detail}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                       <RiskBadge category={item.severity_or_status} />
                       <time
-                        className="font-mono-data caption-5 text-[#A1A1AA]"
+                        className="font-mono-data caption-5 text-[var(--text-muted)]"
                         dateTime={item.created_at}
                       >
                         {new Date(item.created_at).toLocaleString()}

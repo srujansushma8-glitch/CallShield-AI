@@ -132,8 +132,8 @@ export default function ScamAnalyzerPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[#FFFFFF]">{t("analyzerTitle")}</h1>
-        <p className="body-6 mt-1 text-[#D4D4D8]">{t("analyzerSubtitle")}</p>
+        <h1 className="heading-4 text-[var(--text-primary)]">{t("analyzerTitle")}</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("analyzerSubtitle")}</p>
       </div>
 
       <SafetyBanner />

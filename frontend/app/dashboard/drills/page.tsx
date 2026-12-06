@@ -93,8 +93,8 @@ export default function FutureDrillsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="heading-4 text-[#FFFFFF]">Future Drills</h1>
-          <p className="body-6 mt-1 text-[#D4D4D8]">
+          <h1 className="heading-4 text-[var(--text-primary)]">Future Drills</h1>
+          <p className="body-6 mt-1 text-[var(--text-secondary)]">
             Interactive simulated impersonation exercises. These are practice drills, not real
             incidents.
           </p>
@@ -102,10 +102,17 @@ export default function FutureDrillsPage() {
 
         {progress && (
           <div className="cs-card flex items-center gap-4 rounded-2xl px-4 py-3">
-            <Trophy size={24} weight="fill" className="text-[#14B8A6]" aria-hidden="true" />
+            <Trophy
+              size={24}
+              weight="fill"
+              className="text-[var(--accent-teal)]"
+              aria-hidden="true"
+            />
             <div>
-              <p className="caption-3 uppercase tracking-wider text-[#A1A1AA]">Training Score</p>
-              <p className="font-mono-data title-2 text-[#FFFFFF]">
+              <p className="caption-3 uppercase tracking-wider text-[var(--text-muted)]">
+                Training Score
+              </p>
+              <p className="font-mono-data title-2 text-[var(--text-primary)]">
                 {progress.total_points_earned} / {progress.max_possible_points} pts (
                 {progress.completion_percent}%)
               </p>
@@ -124,8 +131,8 @@ export default function FutureDrillsPage() {
             onClick={() => setDifficultyFilter(diff)}
             className={`button-sm min-h-[44px] rounded-xl border px-3 py-2 capitalize transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
               difficultyFilter === diff
-                ? "border-[#3B82F6] bg-[#272727] text-[#FFFFFF]"
-                : "border-[#313131] bg-[#181818] text-[#D4D4D8] hover:bg-[#272727]"
+                ? "border-[var(--accent-primary-hover)] bg-[var(--surface-interactive)] text-[var(--text-primary)]"
+                : "border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:bg-[var(--surface-interactive)]"
             }`}
           >
             {diff}
@@ -136,7 +143,7 @@ export default function FutureDrillsPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{error}</span>
@@ -145,6 +152,7 @@ export default function FutureDrillsPage() {
 
       {loading ? (
         <div
+          role="status"
           className="grid gap-6 lg:grid-cols-12"
           aria-busy="true"
           aria-label="Loading drill scenarios"
@@ -175,20 +183,20 @@ export default function FutureDrillsPage() {
                   }}
                   className={`w-full rounded-2xl border p-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] ${
                     active
-                      ? "border-[#3B82F6] bg-[#1F1F1F]"
-                      : "border-[#313131] bg-[#181818] hover:border-[#52525B] hover:bg-[#1F1F1F]"
+                      ? "border-[var(--accent-primary-hover)] bg-[var(--surface-elevated)]"
+                      : "border-[var(--surface-border)] bg-[var(--surface-card)] hover:border-[var(--surface-border-strong)] hover:bg-[var(--surface-elevated)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="caption-3 rounded-lg border border-[#313131] bg-[#272727] px-3 py-1 capitalize text-[#5EEAD4]">
+                    <span className="caption-3 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-interactive)] px-3 py-1 capitalize text-[var(--accent-teal)]">
                       {sc.difficulty}
                     </span>
-                    <span className="font-mono-data caption-4 inline-flex items-center gap-2 text-[#A1A1AA]">
+                    <span className="font-mono-data caption-4 inline-flex items-center gap-2 text-[var(--text-muted)]">
                       {sc.completed && (
                         <CheckCircle
                           size={14}
                           weight="fill"
-                          className="text-[#14B8A6]"
+                          className="text-[var(--accent-teal)]"
                           aria-hidden="true"
                         />
                       )}
@@ -199,8 +207,8 @@ export default function FutureDrillsPage() {
                       </span>
                     </span>
                   </div>
-                  <h2 className="title-3 mt-3 text-[#FFFFFF]">{sc.title}</h2>
-                  <p className="caption-5 mt-1 text-[#A1A1AA]">{sc.category}</p>
+                  <h2 className="title-3 mt-3 text-[var(--text-primary)]">{sc.title}</h2>
+                  <p className="caption-5 mt-1 text-[var(--text-muted)]">{sc.category}</p>
                 </button>
               );
             })}
@@ -212,42 +220,51 @@ export default function FutureDrillsPage() {
             aria-label="Drill Scenario Simulation"
           >
             {!activeScenario ? (
-              <p className="body-6 text-[#A1A1AA]">
+              <p className="body-6 text-[var(--text-muted)]">
                 Select a scenario from the list to begin training.
               </p>
             ) : (
               <>
-                <div className="space-y-2 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
-                  <div className="caption-3 flex items-center gap-2 uppercase tracking-wider text-[#60A5FA]">
+                <div className="space-y-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4">
+                  <div className="caption-3 flex items-center gap-2 uppercase tracking-wider text-[var(--accent-link)]">
                     <GraduationCap size={16} weight="fill" aria-hidden="true" />
                     <span>Simulated Training Exercise • {activeScenario.difficulty}</span>
                   </div>
-                  <h2 className="heading-6 text-[#FFFFFF]">{activeScenario.title}</h2>
-                  <p className="body-6 text-[#D4D4D8]">{activeScenario.introduction}</p>
+                  <h2 className="heading-6 text-[var(--text-primary)]">{activeScenario.title}</h2>
+                  <p className="body-6 text-[var(--text-secondary)]">
+                    {activeScenario.introduction}
+                  </p>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="caption-3 uppercase tracking-wider text-[#A1A1AA]">
+                  <h3 className="caption-3 uppercase tracking-wider text-[var(--text-muted)]">
                     Simulated Conversation
                   </h3>
                   {activeScenario.simulated_conversation.map((turn, idx) => (
-                    <div key={idx} className="rounded-xl border border-[#313131] bg-[#000000] p-4">
-                      <p className="caption-3 text-[#FCD34D]">{turn.speaker}</p>
-                      <p className="body-3 mt-1 text-[#FFFFFF]">&ldquo;{turn.line}&rdquo;</p>
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-canvas)] p-4"
+                    >
+                      <p className="caption-3 text-[var(--accent-amber)]">{turn.speaker}</p>
+                      <p className="body-3 mt-1 text-[var(--text-primary)]">
+                        &ldquo;{turn.line}&rdquo;
+                      </p>
                     </div>
                   ))}
                 </div>
 
                 <form onSubmit={handleSubmitAttempt} className="space-y-4">
                   <fieldset className="space-y-3">
-                    <legend className="title-3 text-[#FFFFFF]">How should you respond?</legend>
+                    <legend className="title-3 text-[var(--text-primary)]">
+                      How should you respond?
+                    </legend>
                     {activeScenario.options.map((opt) => (
                       <label
                         key={opt.id}
                         className={`body-5 flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           selectedOption === opt.id
-                            ? "border-[#3B82F6] bg-[#272727] text-[#FFFFFF]"
-                            : "border-[#313131] bg-[#1F1F1F] text-[#D4D4D8] hover:border-[#52525B]"
+                            ? "border-[var(--accent-primary-hover)] bg-[var(--surface-interactive)] text-[var(--text-primary)]"
+                            : "border-[var(--surface-border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--surface-border-strong)]"
                         }`}
                       >
                         <input
@@ -256,7 +273,7 @@ export default function FutureDrillsPage() {
                           value={opt.id}
                           checked={selectedOption === opt.id}
                           onChange={() => setSelectedOption(opt.id)}
-                          className="mt-1 h-4 w-4 text-[#3B82F6]"
+                          className="mt-1 h-4 w-4 text-[var(--accent-primary)]"
                         />
                         <span>{opt.label}</span>
                       </label>
@@ -266,7 +283,7 @@ export default function FutureDrillsPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="button-md cs-btn-primary min-h-[48px] w-full rounded-xl px-3 py-2 disabled:opacity-60"
+                    className="button-md cs-glass-btn-primary min-h-[48px] w-full rounded-xl px-3 py-2 disabled:opacity-60"
                   >
                     {submitting ? "Evaluating response..." : "Submit safety decision"}
                   </button>
@@ -277,8 +294,8 @@ export default function FutureDrillsPage() {
                     role="status"
                     className={`space-y-3 rounded-xl border p-6 ${
                       attemptResult.is_correct
-                        ? "border-[#14B8A6] bg-[#1F1F1F] text-[#5EEAD4]"
-                        : "border-[#E11D48] bg-[#1F1F1F] text-[#FDA4AF]"
+                        ? "border-[var(--alert-success-border)] bg-[var(--alert-success-bg)] text-[var(--alert-success-text)]"
+                        : "border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] text-[var(--alert-error-text)]"
                     }`}
                   >
                     <div className="body-1 flex items-center gap-2">
@@ -289,10 +306,10 @@ export default function FutureDrillsPage() {
                       )}
                       <span>{attemptResult.feedback}</span>
                     </div>
-                    <p className="body-6 text-[#FFFFFF]">
+                    <p className="body-6 text-[var(--text-primary)]">
                       <strong>Correct Safety Procedure:</strong> {attemptResult.correct_procedure}
                     </p>
-                    <p className="body-6 text-[#D4D4D8]">
+                    <p className="body-6 text-[var(--text-secondary)]">
                       <strong>Why This Matters:</strong> {attemptResult.explanation}
                     </p>
                   </div>

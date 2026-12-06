@@ -16,15 +16,23 @@ export function LanguageSwitcher({ idPrefix, className }: LanguageSwitcherProps)
 
   return (
     <div className={className ?? "space-y-1"}>
-      <label htmlFor={selectId} className="body-4 flex items-center gap-2 text-[#FFFFFF]">
-        <Translate size={16} weight="bold" aria-hidden="true" className="text-[#A1A1AA]" />
+      <label
+        htmlFor={selectId}
+        className="body-4 flex items-center gap-2 text-[var(--text-primary)]"
+      >
+        <Translate
+          size={16}
+          weight="bold"
+          aria-hidden="true"
+          className="text-[var(--text-muted)]"
+        />
         <span>{t("languageLabel")}</span>
       </label>
       <select
         id={selectId}
         value={locale}
         onChange={(event) => setLocale(event.target.value as Locale)}
-        className="cs-input body-4 min-h-[40px] w-full rounded-lg border border-[#313131] bg-[#1F1F1F] px-3 py-2 text-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+        className="cs-input body-4 min-h-[40px] w-full rounded-lg border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-2 text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
       >
         {availableLocales.map((option) => (
           <option key={option.value} value={option.value}>

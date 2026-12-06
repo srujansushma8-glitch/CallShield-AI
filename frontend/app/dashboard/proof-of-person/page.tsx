@@ -287,8 +287,8 @@ export default function ProofOfPersonPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[#FFFFFF]">Proof of Person</h1>
-        <p className="body-6 mt-1 text-[#D4D4D8]">
+        <h1 className="heading-4 text-[var(--text-primary)]">Proof of Person</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">
           Verify the person, not the voice. Each family member gets a rotating 6-digit code tied to
           their signed-in device session.
         </p>
@@ -302,7 +302,7 @@ export default function ProofOfPersonPage() {
       {loadErr && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{loadErr}</span>
@@ -310,7 +310,12 @@ export default function ProofOfPersonPage() {
       )}
 
       {loading ? (
-        <div className="space-y-6" aria-busy="true" aria-label="Loading Proof of Person">
+        <div
+          role="status"
+          className="space-y-6"
+          aria-busy="true"
+          aria-label="Loading Proof of Person"
+        >
           <div className="cs-skeleton h-20 rounded-2xl" />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="cs-skeleton h-72 rounded-2xl" />
@@ -322,17 +327,17 @@ export default function ProofOfPersonPage() {
           <Fingerprint
             size={36}
             weight="bold"
-            className="mx-auto text-[#3B82F6]"
+            className="mx-auto text-[var(--accent-primary-hover)]"
             aria-hidden="true"
           />
-          <h2 className="heading-5 text-[#FFFFFF]">Create a family group first</h2>
-          <p className="body-6 mx-auto max-w-md text-[#D4D4D8]">
+          <h2 className="heading-5 text-[var(--text-primary)]">Create a family group first</h2>
+          <p className="body-6 mx-auto max-w-md text-[var(--text-secondary)]">
             Proof-of-Person rotating codes work inside a private family group so members can verify
             each other live.
           </p>
           <Link
             href="/dashboard/family"
-            className="button-sm cs-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
+            className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
           >
             Go to Family Network
           </Link>
@@ -341,7 +346,7 @@ export default function ProofOfPersonPage() {
         <>
           <section className="cs-card rounded-2xl p-5" aria-label="Select Family Group">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <label htmlFor="proof-family-select" className="body-4 text-[#FFFFFF]">
+              <label htmlFor="proof-family-select" className="body-4 text-[var(--text-primary)]">
                 Active family group
               </label>
               <select
@@ -366,21 +371,21 @@ export default function ProofOfPersonPage() {
               aria-label="My Proof-of-Person Code"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
+                <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
                   <Fingerprint
                     size={22}
                     weight="fill"
-                    className="text-[#3B82F6]"
+                    className="text-[var(--accent-link)]"
                     aria-hidden="true"
                   />
                   <span>My rotating code</span>
                 </h2>
-                <span className="caption-4 rounded-full border border-[#313131] bg-[#1F1F1F] px-3 py-1 text-[#D4D4D8]">
+                <span className="caption-4 rounded-full border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1 text-[var(--text-secondary)]">
                   30s window
                 </span>
               </div>
 
-              <p className="body-6 text-[#D4D4D8]">
+              <p className="body-6 text-[var(--text-secondary)]">
                 Only reveal your code when a family member you trust asks you to verify yourself. It
                 hides automatically after 60 seconds.
               </p>
@@ -392,7 +397,7 @@ export default function ProofOfPersonPage() {
               {codeErr && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                  className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
                 >
                   <WarningCircle
                     size={20}
@@ -408,11 +413,11 @@ export default function ProofOfPersonPage() {
                 {revealed && myCode ? (
                   <>
                     <div className="text-center">
-                      <p className="caption-4 uppercase tracking-wider text-[#A1A1AA]">
+                      <p className="caption-4 uppercase tracking-wider text-[var(--text-muted)]">
                         Current verification code
                       </p>
                       <p
-                        className="font-mono-data mt-2 text-4xl font-bold tracking-[0.22em] text-[#FFFFFF] sm:text-5xl"
+                        className="font-mono-data mt-2 text-4xl font-bold tracking-[0.22em] text-[var(--text-primary)] sm:text-5xl"
                         aria-label={`Your code is ${myCode.code.split("").join(" ")}`}
                       >
                         {myCode.code.slice(0, 3)} {myCode.code.slice(3)}
@@ -420,17 +425,17 @@ export default function ProofOfPersonPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs text-[#D4D4D8]">
+                      <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                         <span className="inline-flex items-center gap-1.5">
                           <Clock size={14} weight="bold" aria-hidden="true" />
                           <span>
                             Refreshes in{" "}
-                            <strong className="font-mono-data text-[#FFFFFF]">
+                            <strong className="font-mono-data text-[var(--text-primary)]">
                               {secondsRemaining}s
                             </strong>
                           </span>
                         </span>
-                        <span className="font-mono-data text-[#A1A1AA]">
+                        <span className="font-mono-data text-[var(--text-muted)]">
                           Auto-hides in {autoHideRemaining}s
                         </span>
                       </div>
@@ -440,10 +445,10 @@ export default function ProofOfPersonPage() {
                         aria-valuemin={0}
                         aria-valuemax={stepSeconds}
                         aria-valuenow={secondsRemaining}
-                        className="h-2.5 w-full overflow-hidden rounded-full bg-[#272727]"
+                        className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-interactive)]"
                       >
                         <div
-                          className="h-full rounded-full bg-[#3B82F6] transition-[width] duration-300"
+                          className="h-full rounded-full bg-[var(--accent-primary)] transition-[width] duration-300"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
@@ -451,10 +456,10 @@ export default function ProofOfPersonPage() {
                   </>
                 ) : (
                   <div className="py-4 text-center">
-                    <p className="font-mono-data text-3xl font-semibold tracking-[0.25em] text-[#A1A1AA]">
+                    <p className="font-mono-data text-3xl font-semibold tracking-[0.25em] text-[var(--text-muted)]">
                       ••• •••
                     </p>
-                    <p className="caption-2 mt-2 text-[#A1A1AA]">
+                    <p className="caption-2 mt-2 text-[var(--text-muted)]">
                       Code is hidden to protect against shoulder-surfing.
                     </p>
                   </div>
@@ -467,7 +472,7 @@ export default function ProofOfPersonPage() {
                   onClick={handleRevealToggle}
                   disabled={codeLoading}
                   aria-expanded={revealed}
-                  className="button-sm cs-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 disabled:opacity-60"
+                  className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 disabled:opacity-60"
                 >
                   {revealed ? (
                     <>
@@ -484,7 +489,7 @@ export default function ProofOfPersonPage() {
                 <button
                   type="button"
                   onClick={handleRotate}
-                  className="button-sm cs-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2"
+                  className="button-sm cs-glass-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2"
                 >
                   <ArrowsClockwise size={18} weight="bold" aria-hidden="true" />
                   <span>Rotate code</span>
@@ -497,17 +502,17 @@ export default function ProofOfPersonPage() {
               className="cs-card space-y-5 rounded-2xl p-6"
               aria-label="Verify a Relative's Code"
             >
-              <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
+              <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
                 <ShieldCheck
                   size={22}
                   weight="fill"
-                  className="text-[#14B8A6]"
+                  className="text-[var(--accent-teal)]"
                   aria-hidden="true"
                 />
                 <span>Verify a relative&apos;s code</span>
               </h2>
 
-              <p className="body-6 text-[#D4D4D8]">
+              <p className="body-6 text-[var(--text-secondary)]">
                 Select the family member who claims to be calling you, and type the 6-digit code
                 they read aloud from their app.
               </p>
@@ -515,7 +520,7 @@ export default function ProofOfPersonPage() {
               {verifyErr && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                  className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
                 >
                   <WarningCircle
                     size={20}
@@ -533,8 +538,8 @@ export default function ProofOfPersonPage() {
                   aria-live="polite"
                   className={`space-y-2 rounded-xl border p-4 ${
                     verifyResult.verified
-                      ? "border-[#14B8A6] bg-[#1F1F1F] text-[#5EEAD4]"
-                      : "border-[#E11D48] bg-[#1F1F1F] text-[#FDA4AF]"
+                      ? "border-[var(--alert-success-border)] bg-[var(--alert-success-bg)] text-[var(--alert-success-text)]"
+                      : "border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] text-[var(--alert-error-text)]"
                   }`}
                 >
                   <div className="body-1 flex items-center gap-2">
@@ -549,13 +554,16 @@ export default function ProofOfPersonPage() {
                         : "Verification failed"}
                     </span>
                   </div>
-                  <p className="body-6 text-[#D4D4D8]">{verifyResult.message}</p>
+                  <p className="body-6 text-[var(--text-secondary)]">{verifyResult.message}</p>
                 </div>
               )}
 
               <form onSubmit={handleVerifySubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <label htmlFor="proof-target-member" className="body-4 block text-[#FFFFFF]">
+                  <label
+                    htmlFor="proof-target-member"
+                    className="body-4 block text-[var(--text-primary)]"
+                  >
                     Family member claiming to call
                   </label>
                   <select
@@ -578,7 +586,10 @@ export default function ProofOfPersonPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="proof-candidate-code" className="body-4 block text-[#FFFFFF]">
+                  <label
+                    htmlFor="proof-candidate-code"
+                    className="body-4 block text-[var(--text-primary)]"
+                  >
                     6-digit code they read out
                   </label>
                   <input
@@ -592,14 +603,14 @@ export default function ProofOfPersonPage() {
                       setCandidateCode(e.target.value.replace(/\D/g, "").slice(0, 6))
                     }
                     placeholder="e.g. 482910"
-                    className="cs-input font-mono-data body-3 min-h-[48px] w-full rounded-xl px-4 py-3 tracking-[0.2em] placeholder-[#A1A1AA]"
+                    className="cs-input font-mono-data body-3 min-h-[48px] w-full rounded-xl px-4 py-3 tracking-[0.2em]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={verifying || otherActiveMembers.length === 0}
-                  className="button-md cs-btn-primary min-h-[48px] w-full rounded-xl px-4 py-2 disabled:opacity-50"
+                  className="button-md cs-glass-btn-primary min-h-[48px] w-full rounded-xl px-4 py-2 disabled:opacity-50"
                 >
                   {verifying ? "Verifying..." : "Verify code"}
                 </button>
@@ -610,9 +621,9 @@ export default function ProofOfPersonPage() {
           {/* Verification History */}
           <section className="cs-card space-y-4 rounded-2xl p-6" aria-label="Verification History">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="title-2 text-[#FFFFFF]">Recent verification history</h2>
+              <h2 className="title-2 text-[var(--text-primary)]">Recent verification history</h2>
               {history && history.total > 0 && (
-                <p className="caption-5 text-[#A1A1AA]">
+                <p className="caption-5 text-[var(--text-muted)]">
                   Page {history.page} of {totalPages} ({history.total} total)
                 </p>
               )}
@@ -621,7 +632,7 @@ export default function ProofOfPersonPage() {
             {historyErr && (
               <div
                 role="alert"
-                className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
               >
                 <WarningCircle
                   size={20}
@@ -634,12 +645,17 @@ export default function ProofOfPersonPage() {
             )}
 
             {historyLoading ? (
-              <div className="space-y-3" aria-busy="true" aria-label="Loading verification history">
+              <div
+                role="status"
+                className="space-y-3"
+                aria-busy="true"
+                aria-label="Loading verification history"
+              >
                 <div className="cs-skeleton h-14 rounded-xl" />
                 <div className="cs-skeleton h-14 rounded-xl" />
               </div>
             ) : !history || history.items.length === 0 ? (
-              <p className="body-6 text-[#A1A1AA]">
+              <p className="body-6 text-[var(--text-muted)]">
                 No Proof-of-Person verifications recorded for this family yet.
               </p>
             ) : (
@@ -648,22 +664,22 @@ export default function ProofOfPersonPage() {
                   {history.items.map((ev) => (
                     <li
                       key={ev.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
                     >
                       <div className="space-y-1">
-                        <p className="body-4 text-[#FFFFFF]">
+                        <p className="body-4 text-[var(--text-primary)]">
                           {ev.verifier_display_name} checked{" "}
                           {ev.target_display_name || "unrecognized member"}
                         </p>
-                        <p className="caption-5 text-[#A1A1AA]">
+                        <p className="caption-5 text-[var(--text-muted)]">
                           {new Date(ev.created_at).toLocaleString()}
                         </p>
                       </div>
                       <span
                         className={`caption-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
                           ev.verified
-                            ? "border-[#14B8A6] bg-[#181818] text-[#5EEAD4]"
-                            : "border-[#E11D48] bg-[#1F1F1F] text-[#FDA4AF]"
+                            ? "border-[var(--border-teal)] bg-[var(--badge-low-bg)] text-[var(--accent-teal)]"
+                            : "border-[var(--border-rose)] bg-[var(--badge-crit-bg)] text-[var(--accent-rose)]"
                         }`}
                       >
                         {ev.verified ? (

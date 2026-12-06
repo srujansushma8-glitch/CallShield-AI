@@ -39,13 +39,13 @@ export function FamilyGroupsPanel({
         className="cs-card space-y-4 rounded-2xl p-6 lg:col-span-5"
         aria-label="Create Family Group"
       >
-        <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-          <Plus size={20} weight="bold" className="text-[#3B82F6]" aria-hidden="true" />
+        <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+          <Plus size={20} weight="bold" className="text-[var(--accent-blue)]" aria-hidden="true" />
           <span>Create Family Group</span>
         </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor="family-name" className="body-4 block text-[#FFFFFF]">
+            <label htmlFor="family-name" className="body-4 block text-[var(--text-primary)]">
               Group Name
             </label>
             <input
@@ -58,7 +58,7 @@ export function FamilyGroupsPanel({
             />
           </div>
           <div className="space-y-2">
-            <label htmlFor="family-desc" className="body-4 block text-[#FFFFFF]">
+            <label htmlFor="family-desc" className="body-4 block text-[var(--text-primary)]">
               Description (Optional)
             </label>
             <input
@@ -72,7 +72,7 @@ export function FamilyGroupsPanel({
           </div>
           <button
             type="submit"
-            className="button-sm cs-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
+            className="button-sm cs-glass-btn-primary min-h-[44px] w-full rounded-xl px-3 py-2"
           >
             Create Family Group
           </button>
@@ -83,12 +83,22 @@ export function FamilyGroupsPanel({
         className="cs-card space-y-4 rounded-2xl p-6 lg:col-span-7"
         aria-label="Selected Family Overview"
       >
-        <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
-          <UsersThree size={20} weight="fill" className="text-[#14B8A6]" aria-hidden="true" />
+        <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
+          <UsersThree
+            size={20}
+            weight="fill"
+            className="text-[var(--accent-teal)]"
+            aria-hidden="true"
+          />
           <span>Your Family Groups</span>
         </h2>
         {loading ? (
-          <div className="space-y-3" aria-busy="true" aria-label="Loading family groups">
+          <div
+            role="status"
+            className="space-y-3"
+            aria-busy="true"
+            aria-label="Loading family groups"
+          >
             <div className="cs-skeleton h-10 w-48 rounded-xl" />
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="cs-skeleton h-20 rounded-xl" />
@@ -97,8 +107,8 @@ export function FamilyGroupsPanel({
             </div>
           </div>
         ) : families.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#313131] bg-[#1F1F1F] p-6">
-            <p className="body-6 text-[#D4D4D8]">
+          <div className="rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6">
+            <p className="body-6 text-[var(--text-secondary)]">
               No family groups yet. Create your first group on the left to add trusted contacts and
               configure a Safe Word.
             </p>
@@ -114,8 +124,8 @@ export function FamilyGroupsPanel({
                   onClick={() => onSelect(fam.id)}
                   className={`button-sm min-h-[42px] rounded-xl border px-3 py-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                     selectedFamilyId === fam.id
-                      ? "border-[#3B82F6] bg-[#272727] text-[#FFFFFF]"
-                      : "border-[#313131] bg-[#1F1F1F] text-[#D4D4D8] hover:bg-[#272727]"
+                      ? "border-[var(--accent-primary)] bg-[var(--surface-hover)] text-[var(--text-primary)]"
+                      : "border-[var(--surface-border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   {fam.name}
@@ -125,21 +135,21 @@ export function FamilyGroupsPanel({
 
             {detail && (
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
-                  <p className="caption-5 text-[#A1A1AA]">Your Role</p>
-                  <p className="title-3 mt-1 capitalize text-[#FFFFFF]">
+                <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4">
+                  <p className="caption-5 text-[var(--text-muted)]">Your Role</p>
+                  <p className="title-3 mt-1 capitalize text-[var(--text-primary)]">
                     {detail.family.current_user_role}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
-                  <p className="caption-5 text-[#A1A1AA]">Safe Word Status</p>
-                  <p className="title-3 mt-1 text-[#FFFFFF]">
+                <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4">
+                  <p className="caption-5 text-[var(--text-muted)]">Safe Word Status</p>
+                  <p className="title-3 mt-1 text-[var(--text-primary)]">
                     {detail.family.has_active_safe_word ? "Configured" : "Not Set"}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#313131] bg-[#1F1F1F] p-4">
-                  <p className="caption-5 text-[#A1A1AA]">Trusted Contacts</p>
-                  <p className="font-mono-data title-3 mt-1 text-[#FFFFFF]">
+                <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4">
+                  <p className="caption-5 text-[var(--text-muted)]">Trusted Contacts</p>
+                  <p className="font-mono-data title-3 mt-1 text-[var(--text-primary)]">
                     {detail.trusted_contacts.length}
                   </p>
                 </div>

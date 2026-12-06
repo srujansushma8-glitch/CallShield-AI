@@ -16,6 +16,7 @@ import {
 } from "@/components/family/TrustedContactsPanel";
 import { FamilyMembersPanel } from "@/components/family/FamilyMembersPanel";
 import { IncidentReportsPanel, type IncidentInput } from "@/components/family/IncidentReportsPanel";
+import { GlassTabs } from "@/components/ui/GlassTabs";
 
 const INCIDENT_PAGE_SIZE = 10;
 
@@ -29,6 +30,7 @@ export default function FamilyNetworkPage() {
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [activePanelTab, setActivePanelTab] = useState("all");
 
   const loadIncidents = useCallback(async (fid: string, page: number) => {
     const query = fid
@@ -182,8 +184,8 @@ export default function FamilyNetworkPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[#FFFFFF]">Family Trust Network</h1>
-        <p className="body-6 mt-1 text-[#D4D4D8]">
+        <h1 className="heading-4 text-[var(--text-primary)]">Family Trust Network</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">
           Manage your household or small business verification circle, trusted callback numbers, and
           incident reports.
         </p>
@@ -192,7 +194,7 @@ export default function FamilyNetworkPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{error}</span>
@@ -201,41 +203,74 @@ export default function FamilyNetworkPage() {
       {feedback && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-2xl border border-[#14B8A6] bg-[#1F1F1F] p-4 text-[#5EEAD4]"
+          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-success-border)] bg-[var(--alert-success-bg)] p-4 text-[var(--alert-success-text)]"
         >
           <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{feedback}</span>
         </div>
       )}
 
-      <FamilyGroupsPanel
-        families={families}
-        selectedFamilyId={selectedFamilyId}
-        detail={detail}
-        loading={loading}
-        onCreate={handleCreateFamily}
-        onSelect={handleSelectFamily}
+      <GlassTabs
+        ariaLabel="Family Network Sections"
+        idPrefix="family-sections"
+        activeId={activePanelTab}
+        onTabChange={setActivePanelTab}
+        tabs={[
+          { id: "all", label: "All Panels" },
+          { id: "contacts", label: "Contacts" },
+          { id: "members", label: "Members" },
+          { id: "incidents", label: "Incidents" },
+        ]}
       />
 
-      {detail && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <TrustedContactsPanel
+      <div
+        role="tabpanel"
+        id="family-sections-panel-all"
+        aria-labelledby={`family-sections-tab-${activePanelTab}`}
+        className="space-y-6"
+      >
+        {(activePanelTab === "all" ||
+          activePanelTab === "contacts" ||
+          activePanelTab === "members") && (
+          <FamilyGroupsPanel
+            families={families}
+            selectedFamilyId={selectedFamilyId}
             detail={detail}
-            onAdd={handleAddContact}
-            onDelete={(contactId, name) => void handleDeleteContact(contactId, name)}
+            loading={loading}
+            onCreate={handleCreateFamily}
+            onSelect={handleSelectFamily}
           />
-          <FamilyMembersPanel detail={detail} onInvite={handleInvite} />
-        </div>
-      )}
+        )}
 
-      <IncidentReportsPanel
-        incidents={incidents}
-        incidentPage={incidentPage}
-        incidentTotal={incidentTotal}
-        pageSize={INCIDENT_PAGE_SIZE}
-        onCreate={handleCreateIncident}
-        onPageChange={(page) => void loadIncidents(selectedFamilyId, page)}
-      />
+        {detail &&
+          (activePanelTab === "all" ||
+            activePanelTab === "contacts" ||
+            activePanelTab === "members") && (
+            <div className="grid gap-6 lg:grid-cols-2">
+              {(activePanelTab === "all" || activePanelTab === "contacts") && (
+                <TrustedContactsPanel
+                  detail={detail}
+                  onAdd={handleAddContact}
+                  onDelete={(contactId, name) => void handleDeleteContact(contactId, name)}
+                />
+              )}
+              {(activePanelTab === "all" || activePanelTab === "members") && (
+                <FamilyMembersPanel detail={detail} onInvite={handleInvite} />
+              )}
+            </div>
+          )}
+
+        {(activePanelTab === "all" || activePanelTab === "incidents") && (
+          <IncidentReportsPanel
+            incidents={incidents}
+            incidentPage={incidentPage}
+            incidentTotal={incidentTotal}
+            pageSize={INCIDENT_PAGE_SIZE}
+            onCreate={handleCreateIncident}
+            onPageChange={(page) => void loadIncidents(selectedFamilyId, page)}
+          />
+        )}
+      </div>
     </div>
   );
 }

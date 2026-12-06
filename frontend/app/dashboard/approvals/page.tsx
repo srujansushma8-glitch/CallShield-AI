@@ -45,27 +45,29 @@ const STATUS_BADGE_MAP: Record<
 > = {
   pending: {
     label: "Pending review",
-    classes: "border-[#D97706] bg-[#131209] text-[#FCD34D]",
+    classes: "border-[var(--border-amber)] bg-[var(--badge-mod-bg)] text-[var(--accent-amber)]",
     Icon: HourglassHigh,
   },
   approved: {
     label: "Approved",
-    classes: "border-[#14B8A6] bg-[#181818] text-[#5EEAD4]",
+    classes: "border-[var(--border-teal)] bg-[var(--badge-low-bg)] text-[var(--accent-teal)]",
     Icon: CheckCircle,
   },
   rejected: {
     label: "Rejected",
-    classes: "border-[#E11D48] bg-[#1F1F1F] text-[#FDA4AF]",
+    classes: "border-[var(--border-rose)] bg-[var(--badge-crit-bg)] text-[var(--accent-rose)]",
     Icon: XCircle,
   },
   expired: {
     label: "Expired",
-    classes: "border-[#52525B] bg-[#1F1F1F] text-[#D4D4D8]",
+    classes:
+      "border-[var(--surface-border-strong)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]",
     Icon: ClockCountdown,
   },
   cancelled: {
     label: "Cancelled",
-    classes: "border-[#52525B] bg-[#1F1F1F] text-[#D4D4D8]",
+    classes:
+      "border-[var(--surface-border-strong)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]",
     Icon: Prohibit,
   },
 };
@@ -253,8 +255,8 @@ export default function ApprovalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[#FFFFFF]">Guardian Co-Approval</h1>
-        <p className="body-6 mt-1 text-[#D4D4D8]">
+        <h1 className="heading-4 text-[var(--text-primary)]">Guardian Co-Approval</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">
           Require a trusted family member&apos;s review and a mandatory cooling-off pause before
           high-risk financial or security actions.
         </p>
@@ -268,7 +270,7 @@ export default function ApprovalsPage() {
       {loadErr && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+          className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
         >
           <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
           <span className="body-6">{loadErr}</span>
@@ -276,7 +278,12 @@ export default function ApprovalsPage() {
       )}
 
       {loading ? (
-        <div className="space-y-6" aria-busy="true" aria-label="Loading Guardian Co-Approval">
+        <div
+          role="status"
+          className="space-y-6"
+          aria-busy="true"
+          aria-label="Loading Guardian Co-Approval"
+        >
           <div className="cs-skeleton h-20 rounded-2xl" />
           <div className="cs-skeleton h-72 rounded-2xl" />
         </div>
@@ -285,17 +292,17 @@ export default function ApprovalsPage() {
           <ClockCountdown
             size={36}
             weight="bold"
-            className="mx-auto text-[#3B82F6]"
+            className="mx-auto text-[var(--accent-primary-hover)]"
             aria-hidden="true"
           />
-          <h2 className="heading-5 text-[#FFFFFF]">Create a family group first</h2>
-          <p className="body-6 mx-auto max-w-md text-[#D4D4D8]">
+          <h2 className="heading-5 text-[var(--text-primary)]">Create a family group first</h2>
+          <p className="body-6 mx-auto max-w-md text-[var(--text-secondary)]">
             Guardian Co-Approval requires at least one family group so another trusted member can
             review your high-risk requests.
           </p>
           <Link
             href="/dashboard/family"
-            className="button-sm cs-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
+            className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
           >
             Go to Family Network
           </Link>
@@ -304,7 +311,10 @@ export default function ApprovalsPage() {
         <>
           <section className="cs-card rounded-2xl p-5" aria-label="Select Family Group">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <label htmlFor="approvals-family-select" className="body-4 text-[#FFFFFF]">
+              <label
+                htmlFor="approvals-family-select"
+                className="body-4 text-[var(--text-primary)]"
+              >
                 Active family group
               </label>
               <select
@@ -332,11 +342,11 @@ export default function ApprovalsPage() {
               className="cs-card space-y-5 rounded-2xl p-6 lg:col-span-5"
               aria-label="Request Guardian Co-Approval"
             >
-              <h2 className="title-2 flex items-center gap-2 text-[#FFFFFF]">
+              <h2 className="title-2 flex items-center gap-2 text-[var(--text-primary)]">
                 <ClockCountdown
                   size={22}
                   weight="fill"
-                  className="text-[#3B82F6]"
+                  className="text-[var(--accent-link)]"
                   aria-hidden="true"
                 />
                 <span>New approval request</span>
@@ -345,7 +355,7 @@ export default function ApprovalsPage() {
               {formErr && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                  className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
                 >
                   <WarningCircle
                     size={20}
@@ -359,7 +369,10 @@ export default function ApprovalsPage() {
 
               <form onSubmit={handleCreate} className="space-y-4">
                 <div className="space-y-2">
-                  <label htmlFor="approval-action-type" className="body-4 block text-[#FFFFFF]">
+                  <label
+                    htmlFor="approval-action-type"
+                    className="body-4 block text-[var(--text-primary)]"
+                  >
                     Action type
                   </label>
                   <select
@@ -376,7 +389,10 @@ export default function ApprovalsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="approval-amount" className="body-4 block text-[#FFFFFF]">
+                  <label
+                    htmlFor="approval-amount"
+                    className="body-4 block text-[var(--text-primary)]"
+                  >
                     Amount (optional)
                   </label>
                   <input
@@ -387,16 +403,19 @@ export default function ApprovalsPage() {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="e.g. 250.00"
-                    className="cs-input font-mono-data body-3 min-h-[48px] w-full rounded-xl px-4 py-3 placeholder-[#A1A1AA]"
+                    className="cs-input font-mono-data body-3 min-h-[48px] w-full rounded-xl px-4 py-3"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="approval-note" className="body-4 block text-[#FFFFFF]">
+                    <label
+                      htmlFor="approval-note"
+                      className="body-4 block text-[var(--text-primary)]"
+                    >
                       Reason or context
                     </label>
-                    <span className="caption-5 font-mono-data text-[#A1A1AA]">
+                    <span className="caption-5 font-mono-data text-[var(--text-muted)]">
                       {note.length}/280
                     </span>
                   </div>
@@ -407,9 +426,9 @@ export default function ApprovalsPage() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Explain who asked and why (e.g., Plumber invoice callback check)"
-                    className="cs-input body-5 w-full rounded-xl px-4 py-3 placeholder-[#A1A1AA]"
+                    className="cs-input body-5 w-full rounded-xl px-4 py-3"
                   />
-                  <p className="caption-5 text-[#A1A1AA]">
+                  <p className="caption-5 text-[var(--text-muted)]">
                     Plain text only. Never enter 6-digit OTPs, PINs, or 12+ digit card or account
                     numbers.
                   </p>
@@ -418,7 +437,7 @@ export default function ApprovalsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="button-md cs-btn-primary min-h-[48px] w-full rounded-xl px-4 py-2 disabled:opacity-60"
+                  className="button-md cs-glass-btn-primary min-h-[48px] w-full rounded-xl px-4 py-2 disabled:opacity-60"
                 >
                   {submitting ? "Submitting request..." : "Submit approval request"}
                 </button>
@@ -431,9 +450,9 @@ export default function ApprovalsPage() {
               aria-label="Guardian Co-Approval Requests"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="title-2 text-[#FFFFFF]">Family approval queue</h2>
+                <h2 className="title-2 text-[var(--text-primary)]">Family approval queue</h2>
                 {approvals && approvals.total > 0 && (
-                  <p className="caption-5 text-[#A1A1AA]">
+                  <p className="caption-5 text-[var(--text-muted)]">
                     Page {approvals.page} of {totalPages} ({approvals.total} total)
                   </p>
                 )}
@@ -442,7 +461,7 @@ export default function ApprovalsPage() {
               {actionErr && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                  className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
                 >
                   <WarningCircle
                     size={20}
@@ -457,7 +476,7 @@ export default function ApprovalsPage() {
               {listErr && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-[#E11D48] bg-[#1F1F1F] p-4 text-[#FDA4AF]"
+                  className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
                 >
                   <WarningCircle
                     size={20}
@@ -470,12 +489,17 @@ export default function ApprovalsPage() {
               )}
 
               {listLoading ? (
-                <div className="space-y-3" aria-busy="true" aria-label="Loading approval queue">
+                <div
+                  role="status"
+                  className="space-y-3"
+                  aria-busy="true"
+                  aria-label="Loading approval queue"
+                >
                   <div className="cs-skeleton h-28 rounded-xl" />
                   <div className="cs-skeleton h-28 rounded-xl" />
                 </div>
               ) : !approvals || approvals.items.length === 0 ? (
-                <p className="body-6 text-[#A1A1AA]">
+                <p className="body-6 text-[var(--text-muted)]">
                   No co-approval requests yet. Create one before taking a high-risk action under
                   pressure.
                 </p>
@@ -516,21 +540,21 @@ export default function ApprovalsPage() {
                       return (
                         <li
                           key={item.id}
-                          className="space-y-3 rounded-xl border border-[#313131] bg-[#1F1F1F] p-4"
+                          className="space-y-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-4"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="body-4 text-[#FFFFFF]">
+                                <span className="body-4 text-[var(--text-primary)]">
                                   {ACTION_TYPE_LABELS[item.action_type] || item.action_type}
                                 </span>
                                 {item.amount !== null && (
-                                  <span className="font-mono-data caption-3 rounded-lg border border-[#313131] bg-[#272727] px-2 py-0.5 text-[#FFFFFF]">
+                                  <span className="font-mono-data caption-3 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-interactive)] px-2 py-0.5 text-[var(--text-primary)]">
                                     ${Number(item.amount).toFixed(2)}
                                   </span>
                                 )}
                               </div>
-                              <p className="caption-5 text-[#A1A1AA]">
+                              <p className="caption-5 text-[var(--text-muted)]">
                                 Requested by {item.requester_display_name} on{" "}
                                 {new Date(item.created_at).toLocaleString()}
                               </p>
@@ -548,8 +572,8 @@ export default function ApprovalsPage() {
                                 <span
                                   className={`caption-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
                                     canProceedNow
-                                      ? "border-[#14B8A6] bg-[#181818] text-[#5EEAD4]"
-                                      : "border-[#D97706] bg-[#131209] text-[#FCD34D]"
+                                      ? "border-[var(--border-teal)] bg-[var(--badge-low-bg)] text-[var(--accent-teal)]"
+                                      : "border-[var(--border-amber)] bg-[var(--badge-mod-bg)] text-[var(--accent-amber)]"
                                   }`}
                                 >
                                   {canProceedNow ? (
@@ -566,12 +590,12 @@ export default function ApprovalsPage() {
                           </div>
 
                           {item.note && (
-                            <p className="body-6 rounded-lg border border-[#313131] bg-[#000000] p-3 text-[#D4D4D8]">
+                            <p className="body-6 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-canvas)] p-3 text-[var(--text-secondary)]">
                               {item.note}
                             </p>
                           )}
 
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#D4D4D8]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
                             <span className="inline-flex items-center gap-1.5">
                               <ClockCountdown size={15} weight="bold" aria-hidden="true" />
                               {coolingComplete ? (
@@ -579,14 +603,14 @@ export default function ApprovalsPage() {
                               ) : (
                                 <span>
                                   Cooling off:{" "}
-                                  <strong className="font-mono-data text-[#FCD34D]">
+                                  <strong className="font-mono-data text-[var(--accent-amber)]">
                                     {formatDuration(liveRemainingSecs)} remaining
                                   </strong>
                                 </span>
                               )}
                             </span>
                             {item.approver_display_name && (
-                              <span className="text-[#A1A1AA]">
+                              <span className="text-[var(--text-muted)]">
                                 Reviewed by {item.approver_display_name}
                               </span>
                             )}
@@ -599,7 +623,7 @@ export default function ApprovalsPage() {
                                 disabled={!canApproveOrReject || isBusy}
                                 aria-describedby={reasonId}
                                 onClick={() => handleDecision(item.id, "approve")}
-                                className="button-sm cs-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-45"
+                                className="button-sm cs-glass-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-45"
                               >
                                 <CheckCircle size={16} weight="bold" aria-hidden="true" />
                                 <span>Approve</span>
@@ -609,7 +633,7 @@ export default function ApprovalsPage() {
                                 disabled={!canApproveOrReject || isBusy}
                                 aria-describedby={reasonId}
                                 onClick={() => handleDecision(item.id, "reject")}
-                                className="button-sm cs-btn-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 hover:border-[#E11D48] hover:text-[#FDA4AF] disabled:cursor-not-allowed disabled:opacity-45"
+                                className="button-sm cs-btn-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 hover:border-[var(--border-rose)] hover:text-[var(--accent-rose)] disabled:cursor-not-allowed disabled:opacity-45"
                               >
                                 <XCircle size={16} weight="bold" aria-hidden="true" />
                                 <span>Reject</span>
@@ -625,7 +649,7 @@ export default function ApprovalsPage() {
                                 <span>Cancel</span>
                               </button>
                             </div>
-                            <p id={reasonId} className="caption-5 text-[#A1A1AA]">
+                            <p id={reasonId} className="caption-5 text-[var(--text-muted)]">
                               {disabledReason}
                             </p>
                           </div>
