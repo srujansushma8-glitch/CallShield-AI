@@ -335,8 +335,11 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
 
     await page.getByLabel(/Reason or context/i).fill("My code is 482910");
     await page.getByRole("button", { name: /Submit approval request/i }).click();
-    await expect(page.getByRole("alert")).toContainText(/6-digit OTP/i);
-
+    await expect(
+  page
+    .getByRole("region", { name: "Request Guardian Co-Approval" })
+    .getByRole("alert"),
+).toContainText(/6-digit OTP/i);
     await page.getByLabel(/Reason or context/i).fill("Plumber invoice callback check");
     await page.getByLabel(/Amount \(optional\)/i).fill("150.00");
     await page.getByRole("button", { name: /Submit approval request/i }).click();
