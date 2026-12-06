@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#000000"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#181818" stroke="#313131" stroke-width="2"/>
+  <path d="M140 164L96 184V218C96 247.5 114.8 273.8 140 281.5C165.2 273.8 184 247.5 184 218V184L140 164Z" fill="#1F1F1F" stroke="#3B82F6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 222L134 234L158 210" stroke="#14B8A6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="212" y="218" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="36" font-weight="600">CALLSHIELD AI</text>
+  <text x="212" y="262" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="24" font-weight="400">Trust the person, not just the voice.</text>
+  <text x="96" y="370" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="52" font-weight="600">Protect your loved ones from</text>
+  <text x="96" y="436" fill="#D4D4D8" font-family="system-ui, sans-serif" font-size="52" font-weight="600">AI voice impersonation.</text>
+  <text x="96" y="512" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="24" font-weight="500">Deterministic scam signals  •  Safe word protocol  •  Independent callback training</text>
+</svg>
