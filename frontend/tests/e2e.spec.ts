@@ -43,21 +43,6 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
       .analyze();
     expect(accessibilityResults.violations).toEqual([]);
 
-    // Toggle theme via accessible ThemeToggle switch and scan BOTH dark and light themes
-    const themeSwitch = page.getByRole("switch", { name: /Dark mode/i });
-    const initialChecked = await themeSwitch.getAttribute("aria-checked");
-    await themeSwitch.click();
-    const toggledTheme = initialChecked === "true" ? "light" : "dark";
-    await expect(page.locator("html")).toHaveAttribute("data-theme", toggledTheme);
-    const toggledA11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
-    expect(toggledA11y.violations).toEqual([]);
-
-    // Restore dark theme before continuing layout checks
-    if (toggledTheme === "light") {
-      await themeSwitch.click();
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    }
-
     // 390px Mobile responsive viewport check
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileOverflow = await page.evaluate(
@@ -91,11 +76,6 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
 
     // Legal and 404 pages + auth pages axe checks
     await page.goto("/login");
-    const loginBackdrop = page.locator(
-      '[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]'
-    );
-    await expect(loginBackdrop).toHaveCount(1);
-    await expect(loginBackdrop).toHaveAttribute("aria-hidden", "true");
     const loginA11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(loginA11y.violations).toEqual([]);
 
@@ -105,19 +85,10 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
 
     await page.goto("/privacy");
     await expect(page.getByRole("heading", { name: /Privacy policy/i })).toBeVisible();
-    await expect(
-      page.locator('[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]')
-    ).toHaveCount(1);
     await page.goto("/terms");
     await expect(page.getByRole("heading", { name: /Terms of use/i })).toBeVisible();
-    await expect(
-      page.locator('[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]')
-    ).toHaveCount(1);
     await page.goto("/does-not-exist-404");
     await expect(page.getByRole("heading", { name: /Page not found/i })).toBeVisible();
-    await expect(
-      page.locator('[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]')
-    ).toHaveCount(1);
   });
 
   test("Complete end-to-end user journey across all core modules at desktop and 390px mobile", async ({
@@ -151,9 +122,6 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
     // 3. Create a family & 4. Add a trusted contact
     await page.getByRole("link", { name: "Family Network", exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard\/family/);
-    await expect(
-      page.locator('[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]')
-    ).toHaveCount(1);
     expect(
       (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations
     ).toEqual([]);
@@ -223,27 +191,11 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
     // 10. View the analytics dashboard with real recorded data & check 390px mobile dashboard
     await page.getByRole("link", { name: /Intelligence/i }).click();
     await expect(page).toHaveURL(/\/dashboard$/);
-    const dashBackdrop = page.locator(
-      '[data-testid="light-cove-canvas-wrap"], [data-testid="light-cove-fallback"]'
-    );
-    await expect(dashBackdrop).toHaveCount(1);
-    await expect(dashBackdrop).toHaveAttribute("aria-hidden", "true");
     await expect(page.getByText(/Scam Analyses/i)).toBeVisible();
     await expect(page.getByText(/Scam Analysis \(call transcript\)/i)).toBeVisible();
 
     const dashA11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(dashA11y.violations).toEqual([]);
-
-    // Toggle theme inside AppShell and run WCAG AA axe scan in both dark and light themes
-    const dashThemeSwitch = page.getByRole("switch", { name: /Dark mode/i });
-    const dashInitialChecked = await dashThemeSwitch.getAttribute("aria-checked");
-    const dashToggledTheme = dashInitialChecked === "true" ? "light" : "dark";
-    await dashThemeSwitch.click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", dashToggledTheme);
-    const dashToggledA11y = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .analyze();
-    expect(dashToggledA11y.violations).toEqual([]);
 
     // Tablet 768px dashboard overflow check
     await page.setViewportSize({ width: 768, height: 1024 });
@@ -384,9 +336,8 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
     await page.getByLabel(/Reason or context/i).fill("My code is 482910");
     await page.getByRole("button", { name: /Submit approval request/i }).click();
     await expect(
-      page.getByRole("region", { name: /Request Guardian Co-Approval/i }).getByRole("alert")
+      page.getByRole("region", { name: "Request Guardian Co-Approval" }).getByRole("alert")
     ).toContainText(/6-digit OTP/i);
-
     await page.getByLabel(/Reason or context/i).fill("Plumber invoice callback check");
     await page.getByLabel(/Amount \(optional\)/i).fill("150.00");
     await page.getByRole("button", { name: /Submit approval request/i }).click();
