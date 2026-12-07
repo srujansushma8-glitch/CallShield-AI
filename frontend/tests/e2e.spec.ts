@@ -191,7 +191,7 @@ test.describe("CALLSHIELD AI Full-Stack E2E & Accessibility", () => {
     // 10. View the analytics dashboard with real recorded data & check 390px mobile dashboard
     await page.getByRole("link", { name: /Intelligence/i }).click();
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByText(/Scam Analyses/i)).toBeVisible();
+   await expect(page.getByText('Scam Analyses', { exact: true }).first()).toBeVisible();
     await expect(page.getByText(/Scam Analysis \(call transcript\)/i)).toBeVisible();
 
     const dashA11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
