@@ -1,8 +1,22 @@
 # CALLSHIELD AI
+## Demo
+
+- **Live app:** https://call-shield-ai.vercel.app
+- **Demo video (about 2 minutes):** https://drive.google.com/file/d/1zb3nDR4Hs2k1SLluyMTk19EYqmlH5dbr/view?usp=sharing
+- **API health check:** https://callshield-ai-backend.onrender.com/health
+
+> The backend runs on a free hosting tier, so the first request after a quiet period can take about a minute while it wakes up.
+## Screenshots
+
+![Landing page in dark mode](docs/screenshots/01-landing-dark.png)
+![Proof of Person: rotating code with countdown](docs/screenshots/02-proof-of-person-code.png)
+![Guardian Co-Approval with cooling-off timer](docs/screenshots/04-approvals-cooling-off.png)
+![Scam Analyzer risk explanation](docs/screenshots/05-scam-analyzer.png)
 
 **Trust the person, not just the voice.**
 
-[![CI](https://github.com/srujansushma8-glitch/CallShield-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/srujansushma8-glitch/CallShield-AI/actions/workflows/ci.yml)
+[![CI](https://github.
+com/srujansushma8-glitch/CallShield-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/srujansushma8-glitch/CallShield-AI/actions/workflows/ci.yml)
 
 CALLSHIELD AI is a full-stack digital safety and anti-impersonation workspace built for the theme *"Imagine a future problem. Design a solution. Bring it to life."* (Area: Digital Safety & Security). It replaces voice-based trust with independent verification: per-member rotating Proof-of-Person codes, Guardian Co-Approval with mandatory cooling-off timers, deterministic scam-signal analysis, keyed family safe phrases, trusted callback directories, and interactive impersonation drills.
 
