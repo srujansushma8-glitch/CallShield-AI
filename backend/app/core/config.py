@@ -17,6 +17,13 @@ _INSECURE_SECRET_MARKERS = (
     "example",
 )
 
+def _normalize_database_url(url: str) -> str:
+    """Use the psycopg v3 driver for hosted Postgres URLs (postgres:// or postgresql://)."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url.removeprefix(prefix)
+    return url
+
 
 def _validate_production_secret(value: str, field_name: str) -> None:
     stripped = value.strip()
@@ -95,6 +102,7 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_security_settings(self) -> "Settings":
+           self.database_url = _normalize_database_url(self.database_url)
         self.cookie_samesite = self.cookie_samesite.strip().lower()
         if self.cookie_samesite not in {"lax", "strict", "none"}:
             raise ValueError("COOKIE_SAMESITE must be one of: lax, strict, none.")
