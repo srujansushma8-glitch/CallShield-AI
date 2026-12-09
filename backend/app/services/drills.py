@@ -1,8 +1,21 @@
-from typing import List
+import uuid
+from typing import Dict, List, Optional
 
+from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.models.drill import DrillScenario
+from app.api.deps import get_family_and_membership
+from app.models.drill import DrillAttempt, DrillScenario
+from app.models.user import User
+from app.schemas.drill import (
+    ConversationTurn,
+    DrillAttemptRequest,
+    DrillAttemptResponse,
+    DrillOption,
+    DrillProgressResponse,
+    DrillScenarioResponse,
+)
+from app.security.audit import record_audit_log
 
 DEFAULT_DRILL_SCENARIOS: List[dict] = [
     {
@@ -274,6 +287,7 @@ DEFAULT_DRILL_SCENARIOS: List[dict] = [
 
 
 def seed_drill_scenarios(db: Session) -> None:
+    """Seed default impersonation drill scenarios idempotently."""
     existing_slugs = {row[0] for row in db.query(DrillScenario.slug).all()}
     created_any = False
     for item in DEFAULT_DRILL_SCENARIOS:
@@ -282,3 +296,229 @@ def seed_drill_scenarios(db: Session) -> None:
             created_any = True
     if created_any:
         db.commit()
+
+
+def ensure_drills_seeded(db: Session) -> None:
+    """Populate default drill scenarios on demand if the table is empty."""
+    if db.query(DrillScenario.id).first() is None:
+        seed_drill_scenarios(db)
+
+
+def _serialize_drill_scenario(
+    scenario: DrillScenario,
+    *,
+    completed: bool,
+    best_points: int,
+) -> DrillScenarioResponse:
+    return DrillScenarioResponse(
+        id=scenario.id,
+        slug=scenario.slug,
+        title=scenario.title,
+        difficulty=scenario.difficulty,
+        category=scenario.category,
+        introduction=scenario.introduction,
+        simulated_conversation=[
+            ConversationTurn(**turn) for turn in scenario.simulated_conversation
+        ],
+        options=[DrillOption(**opt) for opt in scenario.options],
+        max_points=scenario.max_points,
+        completed=completed,
+        best_points=best_points,
+    )
+
+
+def get_drill_progress_summary(
+    db: Session,
+    *,
+    current_user: User,
+    family_id: Optional[uuid.UUID] = None,
+) -> DrillProgressResponse:
+    """Compute completion percentage, points, and difficulty breakdown for drills."""
+    ensure_drills_seeded(db)
+    if family_id:
+        get_family_and_membership(family_id, db=db, current_user=current_user)
+
+    scenarios = db.query(DrillScenario).filter(DrillScenario.is_active.is_(True)).all()
+    attempts_q = db.query(DrillAttempt)
+    if family_id:
+        attempts_q = attempts_q.filter(DrillAttempt.family_id == family_id)
+    else:
+        attempts_q = attempts_q.filter(DrillAttempt.user_id == current_user.id)
+    attempts = attempts_q.all()
+
+    best_by_scenario: Dict[uuid.UUID, int] = {}
+    correct_scenarios = set()
+    for att in attempts:
+        best_by_scenario[att.scenario_id] = max(
+            best_by_scenario.get(att.scenario_id, 0), att.points_earned
+        )
+        if att.is_correct:
+            correct_scenarios.add(att.scenario_id)
+
+    by_difficulty: Dict[str, Dict[str, int]] = {
+        "beginner": {"total": 0, "completed": 0},
+        "intermediate": {"total": 0, "completed": 0},
+        "advanced": {"total": 0, "completed": 0},
+    }
+    max_possible = 0
+    for sc in scenarios:
+        max_possible += sc.max_points
+        diff = sc.difficulty if sc.difficulty in by_difficulty else "beginner"
+        by_difficulty[diff]["total"] += 1
+        if sc.id in best_by_scenario:
+            by_difficulty[diff]["completed"] += 1
+
+    total_scenarios = len(scenarios)
+    completed_scenarios = len(best_by_scenario)
+    total_points = sum(best_by_scenario.values())
+    completion_pct = (
+        round((completed_scenarios / total_scenarios) * 100.0, 1) if total_scenarios else 0.0
+    )
+
+    return DrillProgressResponse(
+        total_scenarios=total_scenarios,
+        completed_scenarios=completed_scenarios,
+        correct_scenarios=len(correct_scenarios),
+        total_attempts=len(attempts),
+        total_points_earned=total_points,
+        max_possible_points=max_possible,
+        completion_percent=completion_pct,
+        by_difficulty=by_difficulty,
+    )
+
+
+def list_drill_scenarios(
+    db: Session,
+    *,
+    current_user: User,
+    difficulty: Optional[str] = None,
+) -> List[DrillScenarioResponse]:
+    """Return active drill scenarios optionally filtered by difficulty, annotated with user progress."""
+    ensure_drills_seeded(db)
+    query = db.query(DrillScenario).filter(DrillScenario.is_active.is_(True))
+    if difficulty:
+        query = query.filter(DrillScenario.difficulty == difficulty.lower())
+    scenarios = query.order_by(DrillScenario.created_at.asc()).all()
+
+    user_attempts = db.query(DrillAttempt).filter(DrillAttempt.user_id == current_user.id).all()
+    best_by_sc: Dict[uuid.UUID, int] = {}
+    for att in user_attempts:
+        best_by_sc[att.scenario_id] = max(best_by_sc.get(att.scenario_id, 0), att.points_earned)
+
+    return [
+        _serialize_drill_scenario(
+            sc,
+            completed=sc.id in best_by_sc,
+            best_points=best_by_sc.get(sc.id, 0),
+        )
+        for sc in scenarios
+    ]
+
+
+def get_drill_scenario_detail(
+    db: Session,
+    *,
+    drill_id: uuid.UUID,
+    current_user: User,
+) -> DrillScenarioResponse:
+    """Fetch a single active drill scenario with best score for ``current_user``."""
+    ensure_drills_seeded(db)
+    sc = (
+        db.query(DrillScenario)
+        .filter(DrillScenario.id == drill_id, DrillScenario.is_active.is_(True))
+        .first()
+    )
+    if not sc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Drill scenario not found."
+        )
+
+    attempts = (
+        db.query(DrillAttempt)
+        .filter(DrillAttempt.user_id == current_user.id, DrillAttempt.scenario_id == sc.id)
+        .all()
+    )
+    best_pts = max((a.points_earned for a in attempts), default=0)
+    return _serialize_drill_scenario(sc, completed=len(attempts) > 0, best_points=best_pts)
+
+
+def submit_drill_attempt_record(
+    db: Session,
+    *,
+    drill_id: uuid.UUID,
+    payload: DrillAttemptRequest,
+    current_user: User,
+    ip_address: str,
+) -> DrillAttemptResponse:
+    """Validate, score, and persist a drill attempt with audit logging."""
+    ensure_drills_seeded(db)
+    sc = (
+        db.query(DrillScenario)
+        .filter(DrillScenario.id == drill_id, DrillScenario.is_active.is_(True))
+        .first()
+    )
+    if not sc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Drill scenario not found."
+        )
+
+    if payload.family_id:
+        get_family_and_membership(payload.family_id, db=db, current_user=current_user)
+
+    valid_option_ids = {opt["id"] for opt in sc.options}
+    if payload.selected_option_id not in valid_option_ids:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Invalid option selected."
+        )
+
+    is_correct = payload.selected_option_id == sc.correct_option_id
+    points_earned = sc.max_points if is_correct else 0
+    feedback = (
+        f"Correct safety decision! You earned {points_earned} points."
+        if is_correct
+        else "Unsafe choice in this simulation. Review the recommended verification procedure below and retry."
+    )
+
+    attempt = DrillAttempt(
+        user_id=current_user.id,
+        family_id=payload.family_id,
+        scenario_id=sc.id,
+        selected_option_id=payload.selected_option_id,
+        is_correct=is_correct,
+        points_earned=points_earned,
+        feedback=feedback,
+    )
+    db.add(attempt)
+    db.flush()
+
+    record_audit_log(
+        db,
+        action="drill.attempt",
+        resource_type="drill_attempt",
+        resource_id=str(attempt.id),
+        status="success",
+        user_id=current_user.id,
+        family_id=payload.family_id,
+        metadata={
+            "scenario_slug": sc.slug,
+            "is_correct": is_correct,
+            "points_earned": points_earned,
+        },
+        ip_address=ip_address,
+    )
+    db.commit()
+    db.refresh(attempt)
+
+    return DrillAttemptResponse(
+        id=attempt.id,
+        scenario_id=sc.id,
+        selected_option_id=attempt.selected_option_id,
+        is_correct=attempt.is_correct,
+        points_earned=attempt.points_earned,
+        max_points=sc.max_points,
+        feedback=attempt.feedback,
+        correct_option_id=sc.correct_option_id,
+        correct_procedure=sc.correct_procedure,
+        explanation=sc.explanation,
+        created_at=attempt.created_at,
+    )

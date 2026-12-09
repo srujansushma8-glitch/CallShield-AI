@@ -274,3 +274,22 @@ class HybridRateLimiter:
 
 
 rate_limiter = HybridRateLimiter()
+
+
+def enforce_rate_limit(
+    key: str,
+    *,
+    limit: int,
+    window_seconds: int,
+    detail: str,
+) -> None:
+    """Check a sliding-window limit and raise HTTP 429 with ``Retry-After`` on overflow."""
+    from fastapi import HTTPException, status
+
+    result = rate_limiter.check(key, limit=limit, window_seconds=window_seconds)
+    if not result.allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=detail,
+            headers={"Retry-After": str(result.retry_after_seconds)},
+        )

@@ -1,9 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle, GraduationCap, Trophy, WarningCircle, XCircle } from "@phosphor-icons/react";
-import { apiRequest, ApiError } from "@/lib/api";
+import { api, getErrorMessage } from "@/lib/api";
 import type { DrillAttemptResult, DrillProgress, DrillScenario } from "@/types/api";
+
+async function fetchDrillsPayload(): Promise<[DrillScenario[], DrillProgress]> {
+  return Promise.all([
+    api.get<DrillScenario[]>("/api/drills"),
+    api.get<DrillProgress>("/api/drills/progress"),
+  ]);
+}
 
 export default function FutureDrillsPage() {
   const [scenarios, setScenarios] = useState<DrillScenario[]>([]);
@@ -16,42 +23,33 @@ export default function FutureDrillsPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
-      const [list, prog] = await Promise.all([
-        apiRequest<DrillScenario[]>("/api/drills"),
-        apiRequest<DrillProgress>("/api/drills/progress"),
-      ]);
+      const [list, prog] = await fetchDrillsPayload();
       setScenarios(list);
       setProgress(prog);
-      if (list.length > 0 && !activeScenario) {
-        setActiveScenario(list[0]);
-      }
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not load training drills.");
+      setError(getErrorMessage(err, "Could not load training drills."));
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const [list, prog] = await Promise.all([
-          apiRequest<DrillScenario[]>("/api/drills"),
-          apiRequest<DrillProgress>("/api/drills/progress"),
-        ]);
+        const [list, prog] = await fetchDrillsPayload();
         if (active) {
           setScenarios(list);
           setProgress(prog);
           if (list.length > 0) {
-            setActiveScenario(list[0]);
+            setActiveScenario((prev) => prev ?? list[0]);
           }
         }
       } catch (err) {
         if (active) {
-          setError(err instanceof ApiError ? err.detail : "Could not load training drills.");
+          setError(getErrorMessage(err, "Could not load training drills."));
         }
       } finally {
         if (active) setLoading(false);
@@ -76,14 +74,13 @@ export default function FutureDrillsPage() {
     setError(null);
     setSubmitting(true);
     try {
-      const res = await apiRequest<DrillAttemptResult>(`/api/drills/${activeScenario.id}/attempt`, {
-        method: "POST",
-        body: JSON.stringify({ selected_option_id: selectedOption }),
+      const res = await api.post<DrillAttemptResult>(`/api/drills/${activeScenario.id}/attempt`, {
+        selected_option_id: selectedOption,
       });
       setAttemptResult(res);
       await loadData();
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not submit your drill response.");
+      setError(getErrorMessage(err, "Could not submit your drill response."));
     } finally {
       setSubmitting(false);
     }

@@ -1,47 +1,35 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { Key } from "@phosphor-icons/react";
-import { apiRequest } from "@/lib/api";
-import type { FamilyGroup, SafeWordOverview } from "@/types/api";
+import { api, getErrorMessage } from "@/lib/api";
+import { useFamilySelection } from "@/hooks/useFamilySelection";
+import type { SafeWordOverview } from "@/types/api";
 import { SafetyBanner } from "@/components/SafetyBanner";
+import { AlertBanner } from "@/components/ui/AlertBanner";
 import { SafeWordFamilySelector } from "@/components/safe-word/SafeWordFamilySelector";
 import { SafeWordVerifyPanel } from "@/components/safe-word/SafeWordVerifyPanel";
 import { SafeWordManagePanel } from "@/components/safe-word/SafeWordManagePanel";
 import { VerificationHistoryPanel } from "@/components/safe-word/VerificationHistoryPanel";
 
 export default function SafeWordProtocolPage() {
-  const [families, setFamilies] = useState<FamilyGroup[]>([]);
-  const [selectedFamilyId, setSelectedFamilyId] = useState("");
   const [overview, setOverview] = useState<SafeWordOverview | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [overviewErr, setOverviewErr] = useState<string | null>(null);
 
   const loadOverview = useCallback(async (fid: string) => {
     if (!fid) return;
-    const ov = await apiRequest<SafeWordOverview>(`/api/families/${fid}/safe-word`);
-    setOverview(ov);
+    setOverviewErr(null);
+    try {
+      const ov = await api.get<SafeWordOverview>(`/api/families/${fid}/safe-word`);
+      setOverview(ov);
+    } catch (err) {
+      setOverviewErr(getErrorMessage(err, "Could not load safe-word overview."));
+    }
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const list = await apiRequest<FamilyGroup[]>("/api/families");
-        if (!active) return;
-        setFamilies(list);
-        if (list.length > 0) {
-          setSelectedFamilyId(list[0].id);
-          await loadOverview(list[0].id);
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [loadOverview]);
+  const { families, selectedFamilyId, setSelectedFamilyId, loading, loadError } =
+    useFamilySelection(loadOverview);
 
   const selectedFamily = families.find((f) => f.id === selectedFamilyId);
   const isAdmin = selectedFamily?.current_user_role === "admin";
@@ -69,6 +57,9 @@ export default function SafeWordProtocolPage() {
         title="Important safety rule: a safe phrase is not proof of identity"
         message="A safe phrase or challenge answer may be overheard, stolen, coerced, or compromised. Even if a caller passes a check, always confirm via an independent callback to a previously saved number."
       />
+
+      {loadError && <AlertBanner variant="error" message={loadError} />}
+      {overviewErr && <AlertBanner variant="error" message={overviewErr} />}
 
       {loading ? (
         <div

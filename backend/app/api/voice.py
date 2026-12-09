@@ -8,14 +8,15 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_client_ip, get_current_user, get_family_and_membership
 from app.core.config import get_settings
+from app.core.logging import logger
 from app.database.session import get_db
 from app.models.audit import VoiceAnalysis
-from app.models.scan import DetectedSignal, Scan
 from app.models.user import User
 from app.schemas.analytics import VoiceAnalyzeResponse
 from app.security.audit import record_audit_log
-from app.security.rate_limiter import rate_limiter
+from app.security.rate_limiter import enforce_rate_limit
 from app.services.scam_analyzer import analyze_communication
+from app.services.scans import create_scan_with_signals
 from app.services.voice_lab import (
     EXTENSION_MEDIA_TYPES,
     run_optional_audio_forensics,
@@ -38,17 +39,12 @@ async def analyze_voice_upload(
 ) -> VoiceAnalyzeResponse:
     settings = get_settings()
     ip = get_client_ip(request)
-    rl = rate_limiter.check(
+    enforce_rate_limit(
         f"voice:{current_user.id}",
         limit=min(20, settings.rate_limit_scan_per_minute),
         window_seconds=60,
+        detail="Rate limit exceeded for voice uploads. Please wait a moment.",
     )
-    if not rl.allowed:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Rate limit exceeded for voice uploads. Please wait a moment.",
-            headers={"Retry-After": str(rl.retry_after_seconds)},
-        )
 
     if family_id:
         get_family_and_membership(family_id, db=db, current_user=current_user)
@@ -82,35 +78,15 @@ async def analyze_voice_upload(
         scam_analysis_payload = None
         if resolved_transcript:
             analysis = analyze_communication(resolved_transcript, "voice_transcript")
-            scan_record = Scan(
+            scan_record = create_scan_with_signals(
+                db,
                 user_id=current_user.id,
                 family_id=family_id,
                 communication_type="voice_transcript",
                 input_text=resolved_transcript,
-                input_hash=analysis["input_hash"],
-                risk_score=analysis["risk_score"],
-                risk_category=analysis["risk_category"],
-                identity_verification_status=analysis["identity_verification_status"],
-                suggested_next_steps=analysis["suggested_next_steps"],
-                limitations=analysis["limitations"],
+                analysis=analysis,
                 saved=True,
             )
-            db.add(scan_record)
-            db.flush()
-            for sig in analysis["detected_signals"]:
-                db.add(
-                    DetectedSignal(
-                        scan_id=scan_record.id,
-                        signal_id=sig["signal_id"],
-                        name=sig["name"],
-                        description=sig["description"],
-                        evidence=sig["evidence"],
-                        severity=sig["severity"],
-                        raw_points=sig["raw_points"],
-                        assigned_points=sig["assigned_points"],
-                        explanation=sig["explanation"],
-                    )
-                )
             scam_analysis_payload = {**analysis, "scan_id": str(scan_record.id)}
 
         voice_record = VoiceAnalysis(
@@ -149,7 +125,13 @@ async def analyze_voice_upload(
         )
         db.commit()
         db.refresh(voice_record)
-    except Exception:
+    except Exception as exc:
+        logger.warning(
+            "Voice analysis failed; rolling back transaction",
+            extra={
+                "extra_data": {"error_type": type(exc).__name__, "user_id": str(current_user.id)}
+            },
+        )
         db.rollback()
         dest_path.unlink(missing_ok=True)
         raise

@@ -53,12 +53,14 @@ export interface ScanResult {
   created_at: string;
 }
 
-export interface ScanListResponse {
-  items: ScanResult[];
+export interface PaginatedResponse<T> {
+  items: T[];
   total: number;
   page: number;
   page_size: number;
 }
+
+export type ScanListResponse = PaginatedResponse<ScanResult>;
 
 export interface FamilyGroup {
   id: string;
@@ -163,12 +165,7 @@ export interface Incident {
   updated_at: string;
 }
 
-export interface IncidentListResponse {
-  items: Incident[];
-  total: number;
-  page: number;
-  page_size: number;
-}
+export type IncidentListResponse = PaginatedResponse<Incident>;
 
 export interface DrillScenario {
   id: string;
@@ -278,12 +275,7 @@ export interface ProofVerificationEvent {
   created_at: string;
 }
 
-export interface ProofHistoryListResponse {
-  items: ProofVerificationEvent[];
-  total: number;
-  page: number;
-  page_size: number;
-}
+export type ProofHistoryListResponse = PaginatedResponse<ProofVerificationEvent>;
 
 export type ApprovalActionType = "money_transfer" | "share_otp" | "change_bank_details" | "other";
 
@@ -308,10 +300,6 @@ export interface ActionApproval {
   cooling_off_remaining_seconds: number;
 }
 
-export interface ActionApprovalListResponse {
-  items: ActionApproval[];
-  total: number;
-  page: number;
-  page_size: number;
+export interface ActionApprovalListResponse extends PaginatedResponse<ActionApproval> {
   server_now: string;
 }

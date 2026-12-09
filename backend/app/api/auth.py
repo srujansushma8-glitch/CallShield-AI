@@ -12,7 +12,7 @@ from app.models.user import User, UserSession
 from app.schemas.auth import AuthResponse, LoginRequest, RegisterRequest, UserResponse
 from app.security.audit import record_audit_log
 from app.security.password import hash_password, password_needs_rehash, verify_password
-from app.security.rate_limiter import rate_limiter
+from app.security.rate_limiter import enforce_rate_limit, rate_limiter
 from app.security.tokens import generate_opaque_token, hash_token
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -75,13 +75,12 @@ def register(
 ) -> AuthResponse:
     settings = get_settings()
     ip = get_client_ip(request)
-    limit = rate_limiter.check(f"auth:register:{ip}", settings.rate_limit_auth_per_minute, 60)
-    if not limit.allowed:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Too many registration attempts. Please wait and try again.",
-            headers={"Retry-After": str(limit.retry_after_seconds)},
-        )
+    enforce_rate_limit(
+        f"auth:register:{ip}",
+        limit=settings.rate_limit_auth_per_minute,
+        window_seconds=60,
+        detail="Too many registration attempts. Please wait and try again.",
+    )
 
     normalized_email = payload.email.strip().lower()
     existing = db.query(User).filter(User.email == normalized_email).first()

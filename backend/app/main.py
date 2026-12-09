@@ -121,7 +121,7 @@ async def validation_exception_handler(
         for err in exc.errors()
     ]
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content={"error": True, "detail": "Validation error", "fields": errors},
     )
 

@@ -5,9 +5,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_client_ip, get_current_user, get_family_and_membership
+from app.api.deps import (
+    get_active_family_ids,
+    get_client_ip,
+    get_current_user,
+    get_family_and_membership,
+)
 from app.database.session import get_db
-from app.models.family import FamilyMember
 from app.models.scan import Incident, Scan
 from app.models.user import User
 from app.schemas.scan import IncidentCreateRequest, IncidentListResponse, IncidentResponse
@@ -83,12 +87,7 @@ def list_incidents(
         get_family_and_membership(family_id, db=db, current_user=current_user)
         base_query = db.query(Incident).filter(Incident.family_id == family_id)
     else:
-        user_family_ids = [
-            row[0]
-            for row in db.query(FamilyMember.family_id)
-            .filter(FamilyMember.user_id == current_user.id, FamilyMember.status == "active")
-            .all()
-        ]
+        user_family_ids = get_active_family_ids(db, current_user.id)
         if user_family_ids:
             base_query = db.query(Incident).filter(
                 or_(Incident.user_id == current_user.id, Incident.family_id.in_(user_family_ids))
