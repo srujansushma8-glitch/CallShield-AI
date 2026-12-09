@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle, WarningCircle } from "@phosphor-icons/react";
-import { apiRequest, ApiError } from "@/lib/api";
+import { api, buildQueryString, getErrorMessage } from "@/lib/api";
+import { useLocale } from "@/components/LocaleProvider";
+import { AlertBanner } from "@/components/ui/AlertBanner";
 import type {
   FamilyDetailResponse,
   FamilyGroup,
@@ -21,6 +22,7 @@ import { GlassTabs } from "@/components/ui/GlassTabs";
 const INCIDENT_PAGE_SIZE = 10;
 
 export default function FamilyNetworkPage() {
+  const { t } = useLocale();
   const [families, setFamilies] = useState<FamilyGroup[]>([]);
   const [selectedFamilyId, setSelectedFamilyId] = useState("");
   const [detail, setDetail] = useState<FamilyDetailResponse | null>(null);
@@ -33,10 +35,12 @@ export default function FamilyNetworkPage() {
   const [activePanelTab, setActivePanelTab] = useState("all");
 
   const loadIncidents = useCallback(async (fid: string, page: number) => {
-    const query = fid
-      ? `/api/incidents?family_id=${fid}&page=${page}&page_size=${INCIDENT_PAGE_SIZE}`
-      : `/api/incidents?page=${page}&page_size=${INCIDENT_PAGE_SIZE}`;
-    const incList = await apiRequest<IncidentListResponse>(query);
+    const query = buildQueryString({
+      family_id: fid || undefined,
+      page,
+      page_size: INCIDENT_PAGE_SIZE,
+    });
+    const incList = await api.get<IncidentListResponse>(`/api/incidents${query}`);
     setIncidents(incList.items);
     setIncidentTotal(incList.total);
     setIncidentPage(incList.page);
@@ -47,11 +51,14 @@ export default function FamilyNetworkPage() {
       setDetail(null);
       return;
     }
+    const query = buildQueryString({
+      family_id: fid,
+      page: 1,
+      page_size: INCIDENT_PAGE_SIZE,
+    });
     const [det, incList] = await Promise.all([
-      apiRequest<FamilyDetailResponse>(`/api/families/${fid}`),
-      apiRequest<IncidentListResponse>(
-        `/api/incidents?family_id=${fid}&page=1&page_size=${INCIDENT_PAGE_SIZE}`
-      ),
+      api.get<FamilyDetailResponse>(`/api/families/${fid}`),
+      api.get<IncidentListResponse>(`/api/incidents${query}`),
     ]);
     setDetail(det);
     setIncidents(incList.items);
@@ -62,7 +69,7 @@ export default function FamilyNetworkPage() {
   const loadFamilies = useCallback(
     async (preferredFamilyId?: string) => {
       try {
-        const list = await apiRequest<FamilyGroup[]>("/api/families");
+        const list = await api.get<FamilyGroup[]>("/api/families");
         setFamilies(list);
         if (list.length > 0) {
           const target = preferredFamilyId || selectedFamilyId || list[0].id;
@@ -91,16 +98,16 @@ export default function FamilyNetworkPage() {
       return false;
     }
     try {
-      const created = await apiRequest<FamilyGroup>("/api/families", {
-        method: "POST",
-        body: JSON.stringify({ name, description: description || null }),
+      const created = await api.post<FamilyGroup>("/api/families", {
+        name,
+        description: description || null,
       });
       setSelectedFamilyId(created.id);
       setFeedback(`Family group "${created.name}" created.`);
       await loadFamilies(created.id);
       return true;
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not create family group.");
+      setError(getErrorMessage(err, "Could not create family group."));
       return false;
     }
   };
@@ -110,15 +117,12 @@ export default function FamilyNetworkPage() {
     setError(null);
     setFeedback(null);
     try {
-      await apiRequest(`/api/families/${selectedFamilyId}/invite`, {
-        method: "POST",
-        body: JSON.stringify({ email, role }),
-      });
+      await api.post(`/api/families/${selectedFamilyId}/invite`, { email, role });
       setFeedback("Member invitation recorded.");
       await loadFamilyDetail(selectedFamilyId);
       return true;
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not invite member.");
+      setError(getErrorMessage(err, "Could not invite member."));
       return false;
     }
   };
@@ -128,15 +132,12 @@ export default function FamilyNetworkPage() {
     setError(null);
     setFeedback(null);
     try {
-      await apiRequest(`/api/families/${selectedFamilyId}/contacts`, {
-        method: "POST",
-        body: JSON.stringify(contact),
-      });
+      await api.post(`/api/families/${selectedFamilyId}/contacts`, contact);
       setFeedback("Trusted callback contact added.");
       await loadFamilyDetail(selectedFamilyId);
       return true;
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not add trusted contact.");
+      setError(getErrorMessage(err, "Could not add trusted contact."));
       return false;
     }
   };
@@ -146,13 +147,11 @@ export default function FamilyNetworkPage() {
     setError(null);
     setFeedback(null);
     try {
-      await apiRequest(`/api/families/${selectedFamilyId}/contacts/${contactId}`, {
-        method: "DELETE",
-      });
+      await api.delete(`/api/families/${selectedFamilyId}/contacts/${contactId}`);
       setFeedback(`Removed trusted contact "${name}".`);
       await loadFamilyDetail(selectedFamilyId);
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not remove trusted contact.");
+      setError(getErrorMessage(err, "Could not remove trusted contact."));
     }
   };
 
@@ -160,18 +159,15 @@ export default function FamilyNetworkPage() {
     setError(null);
     setFeedback(null);
     try {
-      await apiRequest("/api/incidents", {
-        method: "POST",
-        body: JSON.stringify({
-          ...incident,
-          family_id: selectedFamilyId || null,
-        }),
+      await api.post("/api/incidents", {
+        ...incident,
+        family_id: selectedFamilyId || null,
       });
       setFeedback("Incident logged to your Family Trust Network.");
       await loadIncidents(selectedFamilyId, 1);
       return true;
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Could not log incident.");
+      setError(getErrorMessage(err, "Could not log incident."));
       return false;
     }
   };
@@ -184,31 +180,12 @@ export default function FamilyNetworkPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[var(--text-primary)]">Family Trust Network</h1>
-        <p className="body-6 mt-1 text-[var(--text-secondary)]">
-          Manage your household or small business verification circle, trusted callback numbers, and
-          incident reports.
-        </p>
+        <h1 className="heading-4 text-[var(--text-primary)]">{t("familyTitle")}</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("familySubtitle")}</p>
       </div>
 
-      {error && (
-        <div
-          role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
-        >
-          <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="body-6">{error}</span>
-        </div>
-      )}
-      {feedback && (
-        <div
-          role="status"
-          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-success-border)] bg-[var(--alert-success-bg)] p-4 text-[var(--alert-success-text)]"
-        >
-          <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="body-6">{feedback}</span>
-        </div>
-      )}
+      {error && <AlertBanner variant="error" message={error} />}
+      {feedback && <AlertBanner variant="success" message={feedback} />}
 
       <GlassTabs
         ariaLabel="Family Network Sections"
@@ -216,10 +193,10 @@ export default function FamilyNetworkPage() {
         activeId={activePanelTab}
         onTabChange={setActivePanelTab}
         tabs={[
-          { id: "all", label: "All Panels" },
-          { id: "contacts", label: "Contacts" },
-          { id: "members", label: "Members" },
-          { id: "incidents", label: "Incidents" },
+          { id: "all", label: t("familyTabAll") },
+          { id: "contacts", label: t("familyTabContacts") },
+          { id: "members", label: t("familyTabMembers") },
+          { id: "incidents", label: t("familyTabIncidents") },
         ]}
       />
 

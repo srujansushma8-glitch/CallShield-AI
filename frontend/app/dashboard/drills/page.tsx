@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle, GraduationCap, Trophy, WarningCircle, XCircle } from "@phosphor-icons/react";
+import { CheckCircle, GraduationCap, Trophy, XCircle } from "@phosphor-icons/react";
 import { api, getErrorMessage } from "@/lib/api";
+import { useLocale } from "@/components/LocaleProvider";
+import { AlertBanner } from "@/components/ui/AlertBanner";
 import type { DrillAttemptResult, DrillProgress, DrillScenario } from "@/types/api";
 
 async function fetchDrillsPayload(): Promise<[DrillScenario[], DrillProgress]> {
@@ -13,6 +15,7 @@ async function fetchDrillsPayload(): Promise<[DrillScenario[], DrillProgress]> {
 }
 
 export default function FutureDrillsPage() {
+  const { t } = useLocale();
   const [scenarios, setScenarios] = useState<DrillScenario[]>([]);
   const [progress, setProgress] = useState<DrillProgress | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string>("all");
@@ -90,11 +93,8 @@ export default function FutureDrillsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="heading-4 text-[var(--text-primary)]">Future Drills</h1>
-          <p className="body-6 mt-1 text-[var(--text-secondary)]">
-            Interactive simulated impersonation exercises. These are practice drills, not real
-            incidents.
-          </p>
+          <h1 className="heading-4 text-[var(--text-primary)]">{t("drillsTitle")}</h1>
+          <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("drillsSubtitle")}</p>
         </div>
 
         {progress && (
@@ -107,7 +107,7 @@ export default function FutureDrillsPage() {
             />
             <div>
               <p className="caption-3 uppercase tracking-wider text-[var(--text-muted)]">
-                Training Score
+                {t("drillsTrainingScore")}
               </p>
               <p className="font-mono-data title-2 text-[var(--text-primary)]">
                 {progress.total_points_earned} / {progress.max_possible_points} pts (
@@ -137,15 +137,7 @@ export default function FutureDrillsPage() {
         ))}
       </div>
 
-      {error && (
-        <div
-          role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
-        >
-          <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
-          <span className="body-6">{error}</span>
-        </div>
-      )}
+      {error && <AlertBanner variant="error" message={error} />}
 
       {loading ? (
         <div
@@ -282,7 +274,7 @@ export default function FutureDrillsPage() {
                     disabled={submitting}
                     className="button-md cs-glass-btn-primary min-h-[48px] w-full rounded-xl px-3 py-2 disabled:opacity-60"
                   >
-                    {submitting ? "Evaluating response..." : "Submit safety decision"}
+                    {submitting ? t("drillsSubmittingBtn") : t("drillsSubmitBtn")}
                   </button>
                 </form>
 

@@ -4,6 +4,7 @@ import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { Key } from "@phosphor-icons/react";
 import { api, getErrorMessage } from "@/lib/api";
+import { useLocale } from "@/components/LocaleProvider";
 import { useFamilySelection } from "@/hooks/useFamilySelection";
 import type { SafeWordOverview } from "@/types/api";
 import { SafetyBanner } from "@/components/SafetyBanner";
@@ -14,6 +15,7 @@ import { SafeWordManagePanel } from "@/components/safe-word/SafeWordManagePanel"
 import { VerificationHistoryPanel } from "@/components/safe-word/VerificationHistoryPanel";
 
 export default function SafeWordProtocolPage() {
+  const { t } = useLocale();
   const [overview, setOverview] = useState<SafeWordOverview | null>(null);
   const [overviewErr, setOverviewErr] = useState<string | null>(null);
 
@@ -46,11 +48,8 @@ export default function SafeWordProtocolPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[var(--text-primary)]">Safe Word Protocol</h1>
-        <p className="body-6 mt-1 text-[var(--text-secondary)]">
-          Establish a private family verification phrase stored strictly as a keyed server hash with
-          brute force cooldown protection.
-        </p>
+        <h1 className="heading-4 text-[var(--text-primary)]">{t("safeWordTitle")}</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("safeWordSubtitle")}</p>
       </div>
 
       <SafetyBanner
@@ -91,7 +90,7 @@ export default function SafeWordProtocolPage() {
             href="/dashboard/family"
             className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
           >
-            Go to Family Network
+            {t("proofGoFamily")}
           </Link>
         </div>
       ) : (

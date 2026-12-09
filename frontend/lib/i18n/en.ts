@@ -1,0 +1,216 @@
+export const en = {
+  brandName: "CALLSHIELD AI",
+  tagline: "Trust the person, not just the voice.",
+  heroHeading: "Your loved ones deserve protection from AI-powered impersonation.",
+  heroSubtitle:
+    "Verify suspicious requests, analyze scam signals, and prepare your family for the next generation of digital threats.",
+  primaryCta: "Protect My Family",
+  secondaryCta: "Explore How It Works",
+  callbackPrinciple:
+    "A familiar voice or passing safe phrase is never proof of identity. Always verify independently using a previously saved number.",
+
+  skipToContent: "Skip to main content",
+  languageLabel: "Language",
+  languageEnglish: "English",
+  languageHindi: "Hindi",
+  languageKannada: "Kannada",
+
+  navIntelligence: "Intelligence",
+  navAnalyzer: "Scam Analyzer",
+  navSafeWord: "Safe Word Protocol",
+  navProofOfPerson: "Proof of Person",
+  navApprovals: "Approvals",
+  navVoiceLab: "Voice Risk Lab",
+  navDrills: "Future Drills",
+  navFamily: "Family Network",
+  appTagline: "Trust the person, not the voice",
+  publicHome: "Public home",
+  signOut: "Sign out",
+  signedInAs: "Signed in as {name}",
+  familyWorkspaceTitle: "Family and small business workspace",
+  analyzeMessage: "Analyze message",
+  openNav: "Open navigation menu",
+  closeNav: "Close navigation menu",
+  primaryNavLabel: "Primary workspace navigation",
+  mobileNavLabel: "Mobile workspace navigation",
+  workspaceNavLabel: "Workspace navigation menu",
+  loadingWorkspace: "Loading workspace",
+
+  backToHome: "Back to home",
+  signInTitle: "Sign in to your workspace",
+  emailAddress: "Email address",
+  emailPlaceholder: "you@example.com",
+  password: "Password",
+  passwordPlaceholder: "Enter your password",
+  signIn: "Sign in",
+  signingIn: "Signing in...",
+  needAccount: "Need a family protection account?",
+  createAccountLink: "Create an account",
+  errEnterBoth: "Please enter both your email address and password.",
+  errValidEmail: "Please enter a valid email address.",
+  errSignInFailed: "Sign in failed. Please check your credentials and try again.",
+
+  registerTitle: "Protect your family",
+  registerSubtitle:
+    "Create an account to set safe phrases, analyze suspicious requests, and run drills.",
+  fullName: "Full name",
+  fullNamePlaceholder: "Alex Morgan",
+  registerEmailPlaceholder: "alex@example.com",
+  passwordMinLabel: "Password (minimum 10 characters)",
+  registerPasswordPlaceholder: "Create a strong password",
+  createAccount: "Create account",
+  creatingAccount: "Creating account...",
+  alreadyRegistered: "Already registered?",
+  signInLink: "Sign in",
+  errFullName: "Please enter your full name using at least 2 characters.",
+  errPasswordMin: "Password must be at least 10 characters long.",
+  errCreateFailed: "Could not create your account. Please try again.",
+
+  dashboardTitle: "Security intelligence dashboard",
+  dashboardSubtitle:
+    "Live metrics computed strictly from your recorded scam analyses, verifications, incidents, and drills.",
+  newScamAnalysis: "New scam analysis",
+  loadingMetrics: "Loading intelligence metrics",
+  loadMetricsFailed: "Could not load intelligence metrics.",
+  kpiScamAnalyses: "Scam Analyses",
+  kpiHighRiskAlerts: "High Risk Alerts",
+  kpiReportedIncidents: "Reported Incidents",
+  kpiVerifications: "Verifications",
+  kpiDrillCompletion: "Drill Completion",
+  phraseMatches: "{count} phrase match(es)",
+  riskCategoryDistribution: "Risk category distribution",
+  riskCategoryEmptyTitle: "Getting started",
+  riskCategoryEmptyBody:
+    "Submit a call transcript, text message, or email in the Scam Analyzer to see your real distributions.",
+  runFirstScan: "Run first scan",
+  scamSignalFrequency: "Scam signal frequency",
+  signalEmptyTitle: "No scam signals recorded yet",
+  signalEmptyBody:
+    "Detected behavioral patterns across your saved scans will appear here automatically.",
+  recentActivity: "Recent activity",
+  viewIncidents: "View incidents and family network",
+  recentEmpty:
+    "No security events recorded yet. Start by creating a family group, setting a Safe Word, or analyzing a suspicious message.",
+  riskDistributionAria: "Risk Category Distribution",
+  signalFrequencyAria: "Scam Signal Frequency",
+  recentActivityAria: "Recent Security Activity",
+  scanCountUnit: "scan(s)",
+  occurrenceUnit: "occurrence(s)",
+
+  analyzerTitle: "Scam analyzer",
+  analyzerSubtitle:
+    "Deterministic behavioral analysis across ten impersonation indicators. Scores show heuristic risk bands from 0 to 100, not fraud probability.",
+  submitCommunicationAria: "Submit Communication for Analysis",
+  submitSuspicious: "Submit suspicious communication",
+  loadSample: "Load sample scam transcript",
+  communicationType: "Communication Type",
+  communicationCall: "Call Transcript",
+  communicationSms: "SMS or Text Message",
+  communicationEmail: "Email",
+  communicationPayment: "Payment Request",
+  familyGroupOptional: "Family Group (Optional)",
+  personalWorkspace: "Personal workspace only",
+  messageDetails: "Message, Transcript, or Request Details",
+  messagePlaceholder:
+    "Paste the exact words, text message, email body, or payment request you received...",
+  includeAi: "Include optional AI second opinion (never overrides deterministic score)",
+  analyzingSignals: "Analyzing signals...",
+  analyzeRiskSignals: "Analyze risk signals",
+  errInputTooShort:
+    "Please paste a message, transcript, or payment request using at least 3 characters.",
+  errAnalyzeFailed: "Could not analyze this message. Please try again.",
+  riskAssessmentAria: "Risk Assessment Result",
+  readyTitle: "Ready to analyze",
+  readyBody:
+    "Submit a suspicious transcript or message to inspect matched scam indicators, exact evidence quotes, and verification steps.",
+  heuristicRiskScore: "Heuristic Risk Score",
+  identityStatusLabel: "Identity Verification Status:",
+  identityStatusBody:
+    "Unverified. Independent callback through a previously trusted number is required.",
+  detectedIndicators: "Detected Indicators ({count})",
+  noSignalsMatched:
+    "No predefined scam phrases matched. Remember: absence of keywords is not proof of safety.",
+  evidenceLabel: "Evidence:",
+  pointsFormat: "+{points} pts ({severity})",
+  suggestedNextSteps: "Suggested Next Steps",
+  aiSecondOpinionTitle: "AI second opinion",
+  aiExplanatoryNote:
+    "Explanatory only. The deterministic score, risk category, and evidence above are never changed by AI.",
+  aiSignalExplanations: "Signal explanations",
+  aiAlternativeExplanations: "Alternative explanations to consider",
+  aiSafetyRecommendations: "Safety recommendations",
+  aiStatusCompleted: "Completed",
+  aiStatusFallback: "Fallback",
+  aiStatusTimeout: "Timed out",
+  aiStatusUnavailable: "Not configured",
+  analysisLimitations: "Analysis Limitations",
+  reportIncident: "Report as family incident",
+  incidentSaved: "Incident saved to your Family Trust Network.",
+  incidentFailed: "Could not create incident report.",
+  savedScanHistory: "Saved scan history",
+  showingPage: "Showing page {page} of {totalPages} ({total} total)",
+  noSavedScans: "No saved scans yet. Run an analysis above to save it here.",
+  previous: "Previous",
+  next: "Next",
+  savedScanAria: "Saved Scan History",
+
+  proofTitle: "Proof of Person",
+  proofSubtitle:
+    "Verify the caller on an independent channel using 30-second rotating codes, never by voice tone alone.",
+  proofHelpBanner:
+    "Ask the caller to open their Proof of Person page and read you their live 6-digit code. If they refuse, delay, or claim they lost access, hang up and call them back using your saved Family Network contact.",
+  proofLoadingFamilies: "Loading family verification groups...",
+  proofEmptyFamily: "Create or join a Family Group first to use rotating Proof-of-Person codes.",
+  proofGoFamily: "Go to Family Network",
+  proofActiveFamilyLabel: "Active Family Group",
+
+  approvalsTitle: "Guardian Co-Approval",
+  approvalsSubtitle:
+    "Prevent urgent-scam losses by requiring another trusted family member to co-approve high-risk actions and waiting through a mandatory cooling-off pause.",
+  approvalsHelpBanner:
+    "Wait through the pause before transferring funds, altering bank details, or sharing sensitive codes. Never type OTPs, card numbers, or account numbers into approval notes.",
+  approvalsLoading: "Loading guardian approval workspace...",
+  approvalsEmptyFamily:
+    "Create or join a Family Group first to request or review Guardian Co-Approvals.",
+  approvalsGoFamily: "Go to Family Network",
+
+  familyTitle: "Family Trust Network",
+  familySubtitle:
+    "Manage your household or small business verification circle, trusted callback numbers, and incident reports.",
+  familyTabAll: "All Panels",
+  familyTabContacts: "Contacts",
+  familyTabMembers: "Members",
+  familyTabIncidents: "Incidents",
+
+  safeWordTitle: "Safe Word Protocol",
+  safeWordSubtitle:
+    "Configure private family Safe Phrases and Challenge Questions verified with keyed server-side HMAC digests. Passing a check never proves voice identity; always verify on an independent saved callback number.",
+
+  drillsTitle: "Future Drills",
+  drillsSubtitle:
+    "Interactive simulated impersonation exercises. These are practice drills, not real incidents.",
+  drillsTrainingScore: "Training Score",
+  drillsFilterAll: "All",
+  drillsFilterBeginner: "Beginner",
+  drillsFilterIntermediate: "Intermediate",
+  drillsFilterAdvanced: "Advanced",
+  drillsSelectScenarioHint: "Choose any scenario on the left to begin practicing.",
+  drillsSubmitBtn: "Submit safety decision",
+  drillsSubmittingBtn: "Evaluating response...",
+
+  voiceLabTitle: "Voice Risk Lab (Experimental)",
+  voiceLabSubtitle:
+    "Inspect audio metadata, play back uploaded recordings, and run deterministic linguistic scam analysis on transcripts.",
+  voiceLabBannerTitle: "Experimental audio module with no deepfake proof claims",
+  voiceLabBannerBody:
+    "Audio metadata, waveforms, or transcripts can never prove that a voice is genuine. If no external speech to text or forensics provider is configured, enter the spoken transcript below for deterministic scam analysis.",
+  voiceLabUploadTitle: "Upload Recording",
+  voiceLabSubmitBtn: "Inspect audio & analyze",
+  voiceLabInspectingBtn: "Inspecting audio...",
+  voiceLabResultsEmptyTitle: "No audio inspected yet",
+  voiceLabResultsEmptyBody:
+    "Upload a voicemail or suspicious audio clip to inspect container metadata, play it back securely, and run transcript risk checks.",
+} as const;
+
+export type EnMessages = typeof en;
+export type TranslationKey = keyof EnMessages;

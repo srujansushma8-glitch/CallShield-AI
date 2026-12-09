@@ -18,7 +18,7 @@
 
 - `app/api/deps.py`: Session authentication (`require_current_user`), family membership & admin RBAC resolution (`require_family_membership`, `require_family_admin`, `get_active_family_ids`), and fail-closed `404` IDOR isolation for non-members.
 - `app/security/`: Argon2id password hashing + session tokens (`auth.py`), Origin/Referer + HMAC CSRF validation (`csrf.py`), salted safe-word digests (`safe_word.py`), sliding-window / Redis rate limiting via `enforce_rate_limit` (`rate_limiter.py`), JSON log redaction (`logging.py`), and HTTP security headers (`headers.py`).
-- `app/services/`: Business & persistence logic separated from HTTP routers (`scans.py`, `analytics.py`, `families.py`, `safe_word.py`, `proof_of_person.py`, `approvals.py`, `drills.py`, `scam_analyzer.py`, `ai_second_opinion.py`, `voice_lab.py`).
+- `app/services/`: Business & persistence logic separated from HTTP routers (`auth.py`, `incidents.py`, `scans.py`, `analytics.py`, `families.py`, `safe_word.py`, `proof_of_person.py`, `approvals.py`, `drills.py`, `scam_analyzer.py`, `ai_second_opinion.py`, `voice_lab.py`).
 - `app/utils/`: Shared helpers (`datetime_utils.py` for `ensure_utc` normalization across SQLite/PostgreSQL).
 - `app/api/`: Thin FastAPI routers handling request/response schemas, rate-limit enforcement, CSRF dependencies, and delegating business logic to services.
 
@@ -26,9 +26,9 @@
 
 - `app/`: Next.js App Router pages and segment boundaries (`error.tsx`, `dashboard/error.tsx`).
 - `components/ui/`: Reusable accessible UI primitives (`AlertBanner.tsx`, `FamilySelectCard.tsx`, `ErrorFallback.tsx`, `GlassTabs.tsx`).
-- `components/`: Feature components decomposed by domain (`proof-of-person/*`, `approvals/*`, `AppShell.tsx`, `ThemeToggle.tsx`, `LightCoveBackground.tsx`, `RiskBadge.tsx`).
-- `hooks/`: Shared stateful client hooks (`useFamilySelection.ts`, `useDebounce.ts`, `useLanguage.tsx`).
-- `lib/`: Typed HTTP client (`api.ts` with `api.get/post/delete`, `getErrorMessage`, `buildQueryString`), shared validation & formatting (`validation.ts`, `format.ts`), and localization (`i18n.ts`).
+- `components/`: Feature components decomposed by domain (`landing/*`, `proof-of-person/*`, `approvals/*`, `AppShell.tsx`, `ThemeToggle.tsx`, `LightCoveBackground.tsx`, `RiskBadge.tsx`).
+- `hooks/`: Shared stateful client hooks (`useFamilySelection.ts`, `useAuth.tsx`).
+- `lib/`: Typed HTTP client (`api.ts` with `api.get/post/delete`, `getErrorMessage`, `buildQueryString`), shared validation & formatting (`validation.ts`, `format.ts`), and modular localization (`i18n/{en,hi,kn,index}.ts`).
 - `types/`: Shared TypeScript interfaces including generic `PaginatedResponse<T>` (`api.ts`).
 
 ## 5. Database Schema Summary

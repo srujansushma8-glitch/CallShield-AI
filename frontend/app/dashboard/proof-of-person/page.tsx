@@ -6,6 +6,7 @@ import { Fingerprint } from "@phosphor-icons/react";
 import { api, buildQueryString, getErrorMessage } from "@/lib/api";
 import { validateSixDigitCode } from "@/lib/validation";
 import { useAuth } from "@/hooks/useAuth";
+import { useLocale } from "@/components/LocaleProvider";
 import { useFamilySelection } from "@/hooks/useFamilySelection";
 import { SafetyBanner } from "@/components/SafetyBanner";
 import { AlertBanner } from "@/components/ui/AlertBanner";
@@ -26,6 +27,7 @@ const HISTORY_PAGE_SIZE = 10;
 
 export default function ProofOfPersonPage() {
   const { user } = useAuth();
+  const { t } = useLocale();
   const [members, setMembers] = useState<FamilyMember[]>([]);
 
   // My code state
@@ -253,17 +255,11 @@ export default function ProofOfPersonPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[var(--text-primary)]">Proof of Person</h1>
-        <p className="body-6 mt-1 text-[var(--text-secondary)]">
-          Verify the person, not the voice. Each family member gets a rotating 6-digit code tied to
-          their signed-in device session.
-        </p>
+        <h1 className="heading-4 text-[var(--text-primary)]">{t("proofTitle")}</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("proofSubtitle")}</p>
       </div>
 
-      <SafetyBanner
-        title="What to do on a suspicious call"
-        message="If someone calls claiming to be a relative, pause and ask them to open CALLSHIELD AI and read their live 6-digit Proof-of-Person code. A cloned voice cannot produce this rotating code. If they refuse or pressure you, hang up and call them back on a saved number."
-      />
+      <SafetyBanner title={t("proofTitle")} message={t("proofHelpBanner")} />
 
       {loadError && <AlertBanner variant="error" message={loadError} />}
 
@@ -290,14 +286,13 @@ export default function ProofOfPersonPage() {
           />
           <h2 className="heading-5 text-[var(--text-primary)]">Create a family group first</h2>
           <p className="body-6 mx-auto max-w-md text-[var(--text-secondary)]">
-            Proof-of-Person rotating codes work inside a private family group so members can verify
-            each other live.
+            {t("proofEmptyFamily")}
           </p>
           <Link
             href="/dashboard/family"
             className="button-sm cs-glass-btn-primary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2"
           >
-            Go to Family Network
+            {t("proofGoFamily")}
           </Link>
         </div>
       ) : (

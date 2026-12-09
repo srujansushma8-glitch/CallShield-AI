@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { FileAudio, Info, WarningCircle, Waveform } from "@phosphor-icons/react";
-import { apiRequest, ApiError, getApiBaseUrl } from "@/lib/api";
+import { apiRequest, getApiBaseUrl, getErrorMessage } from "@/lib/api";
+import { useLocale } from "@/components/LocaleProvider";
 import type { FamilyGroup, VoiceAnalyzeResponse } from "@/types/api";
+import { AlertBanner } from "@/components/ui/AlertBanner";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
@@ -11,6 +13,7 @@ const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = [".wav", ".mp3", ".ogg", ".m4a", ".webm"];
 
 export default function VoiceRiskLabPage() {
+  const { t } = useLocale();
   const [file, setFile] = useState<File | null>(null);
   const [transcript, setTranscript] = useState("");
   const [familyId, setFamilyId] = useState("");
@@ -73,9 +76,10 @@ export default function VoiceRiskLabPage() {
       setResult(res);
     } catch (err) {
       setError(
-        err instanceof ApiError
-          ? err.detail
-          : "Audio upload analysis failed. Please verify the file format and size."
+        getErrorMessage(
+          err,
+          "Audio upload analysis failed. Please verify the file format and size."
+        )
       );
     } finally {
       setUploading(false);
@@ -85,17 +89,11 @@ export default function VoiceRiskLabPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="heading-4 text-[var(--text-primary)]">Voice Risk Lab (Experimental)</h1>
-        <p className="body-6 mt-1 text-[var(--text-secondary)]">
-          Inspect audio metadata, play back uploaded recordings, and run deterministic linguistic
-          scam analysis on transcripts.
-        </p>
+        <h1 className="heading-4 text-[var(--text-primary)]">{t("voiceLabTitle")}</h1>
+        <p className="body-6 mt-1 text-[var(--text-secondary)]">{t("voiceLabSubtitle")}</p>
       </div>
 
-      <SafetyBanner
-        title="Experimental audio module with no deepfake proof claims"
-        message="Audio metadata, waveforms, or transcripts can never prove that a voice is genuine. If no external speech to text or forensics provider is configured, enter the spoken transcript below for deterministic scam analysis."
-      />
+      <SafetyBanner title={t("voiceLabBannerTitle")} message={t("voiceLabBannerBody")} />
 
       <div className="grid gap-6 lg:grid-cols-12">
         <section
@@ -109,23 +107,10 @@ export default function VoiceRiskLabPage() {
               className="text-[var(--accent-link)]"
               aria-hidden="true"
             />
-            <span>Upload Recording</span>
+            <span>{t("voiceLabUploadTitle")}</span>
           </h2>
 
-          {error && (
-            <div
-              role="alert"
-              className="flex items-start gap-3 rounded-xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-4 text-[var(--alert-error-text)]"
-            >
-              <WarningCircle
-                size={20}
-                weight="bold"
-                className="mt-0.5 shrink-0"
-                aria-hidden="true"
-              />
-              <span className="body-6">{error}</span>
-            </div>
-          )}
+          {error && <AlertBanner variant="error" message={error} />}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
@@ -182,7 +167,7 @@ export default function VoiceRiskLabPage() {
               className="button-md cs-glass-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2 disabled:opacity-60"
             >
               <Waveform size={20} weight="bold" aria-hidden="true" />
-              <span>{uploading ? "Inspecting audio..." : "Inspect audio & analyze"}</span>
+              <span>{uploading ? t("voiceLabInspectingBtn") : t("voiceLabSubmitBtn")}</span>
             </button>
           </form>
         </section>
@@ -212,10 +197,11 @@ export default function VoiceRiskLabPage() {
                 className="text-[var(--accent-link)]"
                 aria-hidden="true"
               />
-              <h2 className="title-2 mt-3 text-[var(--text-primary)]">No audio inspected yet</h2>
+              <h2 className="title-2 mt-3 text-[var(--text-primary)]">
+                {t("voiceLabResultsEmptyTitle")}
+              </h2>
               <p className="body-6 mt-2 max-w-md text-[var(--text-secondary)]">
-                Upload a voicemail or suspicious audio clip to inspect container metadata, play it
-                back securely, and run transcript risk checks.
+                {t("voiceLabResultsEmptyBody")}
               </p>
             </div>
           ) : (

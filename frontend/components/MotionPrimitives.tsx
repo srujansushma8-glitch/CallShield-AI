@@ -2,6 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export function RevealSection({
   children,
   className = "",
@@ -16,10 +24,7 @@ export function RevealSection({
     const node = ref.current;
     if (!node) return;
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
+    if (prefersReducedMotion() || typeof IntersectionObserver !== "function") {
       const frame = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(frame);
     }
@@ -62,14 +67,16 @@ export function TaglineReveal({ lines }: { lines: string[] }) {
   const totalWords = wordsPerLine.reduce((acc, arr) => acc + arr.length, 0);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
+    if (prefersReducedMotion()) {
       const frame = window.requestAnimationFrame(() => {
         setReducedMotion(true);
         setRevealedCount(totalWords);
       });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    if (typeof IntersectionObserver !== "function") {
+      const frame = window.requestAnimationFrame(() => setRevealedCount(totalWords));
       return () => window.cancelAnimationFrame(frame);
     }
 
